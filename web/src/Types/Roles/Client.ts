@@ -6,7 +6,7 @@ export interface IClient {
     PreferredWorkoutTypes: string[]
     DietaryPreferences: string[]
     Restrictions: string[]
-    lastActive?: Date
-    createdAt: string
-    updatedAt: string
+    lastActive?: Date;
+    createdAt?: string;
+    updatedAt?: string;
 }

@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
@@ -51,7 +49,7 @@ export function Header() {
           <Link to="/login">
             <Button variant="outline">Log In</Button>
           </Link>
-          <Link to="/">
+          <Link to="/SignUp">
             <Button>Sign Up</Button>
           </Link>
         </div>
@@ -103,12 +101,12 @@ export function Header() {
               FAQ
             </Link>
             <div className="flex flex-col gap-2 pt-2">
-              <Link to="/login">
+              <Link to="/Login">
                 <Button variant="outline" className="w-full">
                   Log In
                 </Button>
               </Link>
-              <Link to="/">
+              <Link to="/SignUp">
                 <Button className="w-full">Sign Up</Button>
               </Link>
             </div>

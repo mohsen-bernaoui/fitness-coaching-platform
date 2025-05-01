@@ -1,5 +1,5 @@
-export interface IUserInformation {
-    _id: string;
+export default interface IUserInformation {
+    _id?: string;
     FirstName: string;
     LastName: string;
     PhoneNumber: string;
@@ -15,9 +15,7 @@ export interface IUserInformation {
     Height: number;
     Weight: number;
     FitnessLevel: 'beginner' | 'intermediate' | 'advanced';
-    HealthConditions: string[];
-    Goals: string[];
     User: string;
-    createdAt: string;
-    updatedAt: string;
+    createdAt?: string;
+    updatedAt?: string;
 }

@@ -1,10 +1,10 @@
-enum UserRole {
+export enum UserRole {
     CLIENT = 'client',
     TRAINER = 'trainer',
     ADMIN = 'admin'
 }
 
-export interface IUser {
+export default interface IUser {
     _id: string;
     Email: string;
     Password?: string;
