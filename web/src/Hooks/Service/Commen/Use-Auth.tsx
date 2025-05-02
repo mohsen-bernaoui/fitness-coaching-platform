@@ -22,12 +22,12 @@ export const useSignIn = () => {
       onSuccess: (data) => {
         queryClient.setQueryData("user", data);
         const Role = data.Role;
-        if (Role === "Admin") {
+        if (Role === "ADMIN") {
           navigate("/Admin");
-        } else if (Role === "Client") {
+        } else if (Role === "CLIENT") {
           navigate("/Client");
-        } else if (Role === "Trainer") {
-          navigate("/Trainer");
+        } else if (Role === "TRAINER") {
+          navigate("/Trainer/Profile");
         } else {
           navigate("/404");
         }
@@ -67,12 +67,12 @@ export const useSignUp = () => {
       onSuccess: (data) => {
         queryClient.invalidateQueries("user");
         const Role = data.Role;
-        if (Role === "Admin") {
+        if (Role === "ADMIN") {
           navigate("/Admin");
-        } else if (Role === "Client") {
+        } else if (Role === "CLIENT") {
           navigate("/Client");
-        } else if (Role === "Trainer") {
-          navigate("/Trainer");
+        } else if (Role === "TRAINER") {
+          navigate("/Trainer/Dashboard");
         } else {
           navigate("/404");
         }
@@ -98,7 +98,11 @@ export const useSignOut = () => {
 
   return useMutation(
     async () => {
-      const response = await axios.post(`${URL}/logout`);
+      const response = await axios.post(
+        `${URL}/logout`,
+        {},
+        { withCredentials: true }
+      );
       return response.data;
     },
     {
