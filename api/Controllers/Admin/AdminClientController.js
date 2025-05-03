@@ -1,5 +1,8 @@
 const Client = require("../../Models/Roles/Client");
 const Trainer = require("../../Models/Roles/Trainer");
+const ProgressTracking = require("../../Models/Services/ProgressTracking");
+const WorkoutPlan = require("../../Models/Services/WorkoutPlan");
+const MealPlan = require("../../Models/Services/MealPlan");
 const User = require("../../Models/User/User");
 const UserInformation = require("../../Models/User/UserInformation");
 
@@ -40,6 +43,15 @@ class AdminClientController {
       const clientInformation = await UserInformation.findOne({
         User: client.User,
       });
+      const trainer = await Trainer.findById(client.Trainer);
+      const trainerInformation = await UserInformation.findOne({
+        User: trainer.User,
+      });
+      const workoutPlans = await WorkoutPlan.find({ Client: clientId });
+      const progressTrackings = await ProgressTracking.find({
+        Client: clientId,
+      });
+      const mealPlans = await MealPlan.find({ Client: clientId });
       if (!client) {
         return res.status(404).json({
           success: false,
@@ -51,6 +63,11 @@ class AdminClientController {
         success: true,
         Client: client,
         ClientInformation: clientInformation,
+        Trainer: trainer,
+        TrainerInformation: trainerInformation,
+        WorkoutPlans: workoutPlans,
+        ProgressTrackings: progressTrackings,
+        MealPlans: mealPlans,
       });
     } catch (error) {
       return res.status(500).json({

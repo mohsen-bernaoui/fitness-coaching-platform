@@ -22,11 +22,11 @@ class AdminWorkoutPlansController {
   }
   async updateWorkoutPlan(req, res) {
     try {
-      const { workoutPlanId } = req.params;
+      const { planId } = req.params;
       const updateData = req.body;
 
       const workoutPlan = await WorkoutPlan.findByIdAndUpdate(
-        workoutPlanId,
+        planId,
         updateData,
         { new: true }
       ).populate("CreatedBy");
@@ -52,9 +52,9 @@ class AdminWorkoutPlansController {
   }
   async deleteWorkoutPlan(req, res) {
     try {
-      const { workoutPlanId } = req.params;
+      const { planId } = req.params;
 
-      const workoutPlan = await WorkoutPlan.findByIdAndDelete(workoutPlanId);
+      const workoutPlan = await WorkoutPlan.findByIdAndDelete(planId);
 
       if (!workoutPlan) {
         return res.status(404).json({
@@ -77,9 +77,9 @@ class AdminWorkoutPlansController {
   }
   async getWorkoutPlanById(req, res) {
     try {
-      const { workoutPlanId } = req.params;
+      const { planId } = req.params;
 
-      const workoutPlan = await WorkoutPlan.findById(workoutPlanId)
+      const workoutPlan = await WorkoutPlan.findById(planId)
         .populate("CreatedBy")
         .populate("AssignedTo");
 

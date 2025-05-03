@@ -22,11 +22,11 @@ class AdminMealPlansController {
   }
   async updateMealPlan(req, res) {
     try {
-      const { mealPlanId } = req.params;
+      const { planId } = req.params;
       const updateData = req.body;
 
       const mealPlan = await MealPlan.findByIdAndUpdate(
-        mealPlanId,
+        planId,
         updateData,
         { new: true }
       ).populate("CreatedBy");
@@ -52,9 +52,9 @@ class AdminMealPlansController {
   }
   async deleteMealPlan(req, res) {
     try {
-      const { mealPlanId } = req.params;
+      const { planId } = req.params;
 
-      const mealPlan = await MealPlan.findByIdAndDelete(mealPlanId);
+      const mealPlan = await MealPlan.findByIdAndDelete(planId);
 
       if (!mealPlan) {
         return res.status(404).json({
@@ -77,9 +77,9 @@ class AdminMealPlansController {
   }
   async getMealPlanById(req, res) {
     try {
-      const { mealPlanId } = req.params;
+      const { planId } = req.params;
 
-      const mealPlan = await MealPlan.findById(mealPlanId)
+      const mealPlan = await MealPlan.findById(planId)
         .populate("CreatedBy")
         .populate("AssignedTo");
 

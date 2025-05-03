@@ -2,6 +2,9 @@ const Trainer = require("../../Models/Roles/Trainer");
 const Client = require("../../Models/Roles/Client");
 const User = require("../../Models/User/User");
 const UserInformation = require("../../Models/User/UserInformation");
+const WorkoutPlan = require("../../Models/Services/WorkoutPlan");
+const ProgressTracking = require("../../Models/Services/ProgressTracking");
+const MealPlan = require("../../Models/Services/MealPlan");
 
 class AdminTrainerController {
   // Get all trainers
@@ -20,6 +23,7 @@ class AdminTrainerController {
       return res.status(200).json({
         success: true,
         Clients: clients,
+        Trainers: trainers,
         ClientInformations: ClientInformations,
         TrainerInformations: TrainerInformations,
       });
@@ -40,6 +44,15 @@ class AdminTrainerController {
       const trainerInformation = await UserInformation.findOne({
         User: trainer.User,
       });
+      const clients = await Client.find({ Trainer: trainerId });
+      const clientInformation = await UserInformation.find({
+        User: { $in: clients.map((client) => client.User) },
+      });
+      const workoutPlans = await WorkoutPlan.find({ CreatedBy: trainerId });
+      const progressTrackings = await ProgressTracking.find({
+        Client: { $in: clients.map((client) => client._id) },
+      });
+      const mealPlans = await MealPlan.find({ CreatedBy: trainerId });
 
       if (!trainer) {
         return res.status(404).json({
@@ -52,6 +65,11 @@ class AdminTrainerController {
         success: true,
         Trainer: trainer,
         TrainerInformation: trainerInformation,
+        Clients: clients,
+        ClientInformation: clientInformation,
+        WorkoutPlans: workoutPlans,
+        ProgressTrackings: progressTrackings,
+        MealPlans: mealPlans,
       });
     } catch (error) {
       return res.status(500).json({
@@ -69,9 +87,13 @@ class AdminTrainerController {
       const userData = req.body.user;
       const userInformationData = req.body.userInformation;
 
-      const trainer = await Trainer.findByIdAndUpdate(trainerId, userData, {
-        new: true,
-      });
+      const trainer = await Trainer.findByIdAndUpdate(
+        trainerId,
+        { ...userData },
+        {
+          new: true,
+        }
+      );
       if (!trainer) {
         return res.status(404).json({
           success: false,
@@ -103,7 +125,7 @@ class AdminTrainerController {
       });
     }
   }
-  
+
   // Delete trainer
   async deleteTrainer(req, res) {
     try {
