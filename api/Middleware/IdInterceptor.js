@@ -3,6 +3,7 @@ const User = require("../Models/User/User");
 const UserInformation = require("../Models/User/UserInformation");
 const Trainer = require("../Models/Roles/Trainer");
 const Client = require("../Models/Roles/Client");
+const Admin = require("../Models/Roles/Admin");
 const MealPlan = require("../Models/Services/MealPlan");
 const ProgressTracking = require("../Models/Services/ProgressTracking");
 const WorkoutPlan = require("../Models/Services/WorkoutPlan");
@@ -19,17 +20,25 @@ const IdInterceptor = async (req, res, next) => {
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
 
-    if (decoded.role !== "CLIENT" && decoded.role !== "TRAINER") {
-      return res
-        .status(403)
-        .json({ message: "Access denied. Client or Trainer role required." });
+    if (
+      decoded.role !== "CLIENT" &&
+      decoded.role !== "TRAINER" &&
+      decoded.role !== "ADMIN"
+    ) {
+      return res.status(403).json({
+        message: "Access denied. Client, Trainer, or Admin role required.",
+      });
     }
 
     let IDs;
-    if (decoded.role === "TRAINER") {
+    if (decoded.role === "ADMIN") {
+      IDs = await getAdminRelatedIds(decoded.userId);
+    } else if (decoded.role === "TRAINER") {
       IDs = await getTrainerRelatedIds(decoded.userId);
-    } else {
+    } else if (decoded.role === "CLIENT") {
       IDs = await getClientRelatedIds(decoded.userId);
+    } else {
+      return res.status(403).json({ message: "Unauthorized role" });
     }
 
     req.IDs = IDs;
@@ -123,5 +132,34 @@ const getClientRelatedIds = async (userId) => {
     ),
   };
 };
+const getAdminRelatedIds = async (userId) => {
+  const user = await User.findById(userId).select("_id").exec();
+  if (!user) throw new Error("User not found");
 
+  const userInformation = await UserInformation.findOne({ User: userId })
+    .select("_id")
+    .exec();
+  const admin = await Admin.findOne({ User: userId }).select("_id").exec();
+  if (!admin) throw new Error("Admin not found");
+
+  // Admin can access all records
+  const clients = await Client.find().select("_id").exec();
+  const trainers = await Trainer.find().select("_id").exec();
+  const mealPlans = await MealPlan.find().select("_id").exec();
+  const workoutPlans = await WorkoutPlan.find().select("_id").exec();
+  const progressTrackings = await ProgressTracking.find().select("_id").exec();
+
+  return {
+    UserId: user._id.toString(),
+    UserInformationId: userInformation?._id.toString(),
+    AdminId: admin._id.toString(),
+    ClientIds: clients.map((client) => client._id.toString()),
+    TrainerIds: trainers.map((trainer) => trainer._id.toString()),
+    MealPlanIds: mealPlans.map((plan) => plan._id.toString()),
+    WorkoutPlanIds: workoutPlans.map((plan) => plan._id.toString()),
+    ProgressTrackingIds: progressTrackings.map((tracking) =>
+      tracking._id.toString()
+    ),
+  };
+};
 module.exports = IdInterceptor;

@@ -67,7 +67,6 @@
 ### User Management
 - View all users
 - Deactivate/activate accounts
-- Manage roles and permissions
 
 ### Content Moderation
 - Review public plans
@@ -78,8 +77,3 @@
 - Platform usage statistics
 - User engagement metrics
 - Performance monitoring
-
-### System  process.env.uration
-- Manage platform settings
--  process.env.ure security policies
-- Set up notifications
