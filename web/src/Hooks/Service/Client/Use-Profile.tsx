@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useMutation, useQueryClient } from "react-query";
+import { useMutation, useQuery, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -144,7 +144,29 @@ export const useUpdateDietaryRestrictions = () => {
     }
   );
 };
+// Fetch Client Profile Hook
+export const useClientProfileQuery = () => {
+  const { toast } = useToast();
 
+  return useQuery(
+    "clientProfile",
+    async () => {
+      const response = await axios.get(`${BASE_URL}/profile`, {
+        withCredentials: true,
+      });
+      return response.data;
+    },
+    {
+      onError: (error) => {
+        toast({
+          title: "Failed to load profile",
+          description: error.message,
+          variant: "destructive",
+        });
+      },
+    }
+  );
+};
 // Combined hook
 export const useClientProfile = () => {
   return {
@@ -152,5 +174,6 @@ export const useClientProfile = () => {
     setFitnessGoals: useSetFitnessGoals(),
     updateWorkoutPreferences: useUpdateWorkoutPreferences(),
     updateDietaryRestrictions: useUpdateDietaryRestrictions(),
+    clientProfileQuery: useClientProfileQuery(),
   };
 };

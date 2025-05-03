@@ -1,6 +1,4 @@
-
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useClientProfile } from "@/Hooks/Service/Client/Use-Profile";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/Hooks/UI/use-toast";
 
 const WORKOUT_TYPES = [
   { id: "weight-training", label: "Weight Training" },
@@ -29,9 +28,17 @@ const WORKOUT_TYPES = [
   { id: "martial-arts", label: "Martial Arts" },
 ];
 
-export default function WorkoutPreferencesForm() {
+export default function WorkoutPreferencesForm({ profileData }) {
   const { updateWorkoutPreferences } = useClientProfile();
+  const { toast } = useToast();
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
+
+  // Initialize with existing preferences from profile data
+  useEffect(() => {
+    if (profileData?.Client?.PreferredWorkoutTypes) {
+      setSelectedTypes(profileData.Client.PreferredWorkoutTypes);
+    }
+  }, [profileData]);
 
   const handleTypeChange = (typeId: string) => {
     setSelectedTypes((prev) => {
@@ -43,9 +50,21 @@ export default function WorkoutPreferencesForm() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    updateWorkoutPreferences.mutate(selectedTypes);
+    try {
+      await updateWorkoutPreferences.mutateAsync(selectedTypes);
+      toast({
+        title: "Success",
+        description: "Workout preferences updated successfully",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update workout preferences",
+        variant: "destructive",
+      });
+    }
   };
 
   return (

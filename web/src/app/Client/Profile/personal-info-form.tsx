@@ -1,6 +1,4 @@
-
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useClientProfile } from "@/Hooks/Service/Client/Use-Profile";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,9 +18,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useToast } from "@/Hooks/UI/use-toast";
 
-export default function PersonalInfoForm() {
+export default function PersonalInfoForm({ profileData }) {
   const { updatePersonalInfo } = useClientProfile();
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     FirstName: "",
     LastName: "",
@@ -31,6 +31,7 @@ export default function PersonalInfoForm() {
     DateOfBirth: "",
     Gender: "",
     Height: "",
+    Weight: "",
     Address: {
       Street: "",
       City: "",
@@ -39,6 +40,38 @@ export default function PersonalInfoForm() {
       Country: "",
     },
   });
+
+  // Initialize form with profile data when available
+  useEffect(() => {
+    if (profileData?.UserInformation) {
+      const userInfo = profileData.UserInformation;
+
+      // Format date to YYYY-MM-DD for input type="date"
+      const formatDate = (dateString) => {
+        if (!dateString) return "";
+        const date = new Date(dateString);
+        return date.toISOString().split("T")[0];
+      };
+
+      setFormData({
+        FirstName: userInfo.FirstName || "",
+        LastName: userInfo.LastName || "",
+        Email: profileData.User?.email || "",
+        Phone: userInfo.PhoneNumber || "",
+        DateOfBirth: formatDate(userInfo.Dateofbirth),
+        Gender: userInfo.Gender || "",
+        Height: userInfo.Height?.toString() || "",
+        Weight: userInfo.Weight?.toString() || "",
+        Address: {
+          Street: userInfo.Address?.Street || "",
+          City: userInfo.Address?.City || "",
+          State: userInfo.Address?.State || "",
+          ZipCode: userInfo.Address?.ZipCode || "",
+          Country: userInfo.Address?.Country || "",
+        },
+      });
+    }
+  }, [profileData]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -60,9 +93,21 @@ export default function PersonalInfoForm() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    updatePersonalInfo.mutate(formData);
+    try {
+      await updatePersonalInfo.mutateAsync(formData);
+      toast({
+        title: "Success",
+        description: "Personal information updated successfully",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update personal information",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -106,7 +151,11 @@ export default function PersonalInfoForm() {
                 placeholder="Email"
                 value={formData.Email}
                 onChange={handleChange}
+                disabled
               />
+              <p className="text-xs text-muted-foreground">
+                Contact support to change your email
+              </p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">Phone</Label>
@@ -143,12 +192,8 @@ export default function PersonalInfoForm() {
                   <SelectValue placeholder="Select gender" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="male">Male</SelectItem>
-                  <SelectItem value="female">Female</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
-                  <SelectItem value="prefer-not-to-say">
-                    Prefer not to say
-                  </SelectItem>
+                  <SelectItem value="Male">Male</SelectItem>
+                  <SelectItem value="Female">Female</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -163,6 +208,18 @@ export default function PersonalInfoForm() {
                 onChange={handleChange}
               />
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="weight">Weight (kg)</Label>
+            <Input
+              id="weight"
+              name="Weight"
+              type="number"
+              placeholder="Weight"
+              value={formData.Weight}
+              onChange={handleChange}
+            />
           </div>
 
           <div>

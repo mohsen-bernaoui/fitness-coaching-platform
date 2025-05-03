@@ -1,6 +1,4 @@
-
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useClientProfile } from "@/Hooks/Service/Client/Use-Profile";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/Hooks/UI/use-toast";
 
 const GOALS = [
   { id: "weight-loss", label: "Weight Loss" },
@@ -27,9 +26,17 @@ const GOALS = [
   { id: "stress-reduction", label: "Stress Reduction" },
 ];
 
-export default function FitnessGoalsForm() {
+export default function FitnessGoalsForm({ profileData }) {
   const { setFitnessGoals } = useClientProfile();
+  const { toast } = useToast();
   const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
+
+  // Initialize with existing goals from profile data
+  useEffect(() => {
+    if (profileData?.Client?.FitnessGoals) {
+      setSelectedGoals(profileData.Client.FitnessGoals);
+    }
+  }, [profileData]);
 
   const handleGoalChange = (goalId: string) => {
     setSelectedGoals((prev) => {
@@ -41,9 +48,21 @@ export default function FitnessGoalsForm() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setFitnessGoals.mutate(selectedGoals);
+    try {
+      await setFitnessGoals.mutateAsync(selectedGoals);
+      toast({
+        title: "Success",
+        description: "Fitness goals updated successfully",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update fitness goals",
+        variant: "destructive",
+      });
+    }
   };
 
   return (

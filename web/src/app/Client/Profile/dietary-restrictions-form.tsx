@@ -1,6 +1,4 @@
-
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useClientProfile } from "@/Hooks/Service/Client/Use-Profile";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +12,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/Hooks/UI/use-toast";
 
 const DIETARY_PREFERENCES = [
   { id: "vegetarian", label: "Vegetarian" },
@@ -37,10 +36,23 @@ const DIETARY_RESTRICTIONS = [
   { id: "low-sugar", label: "Low Sugar" },
 ];
 
-export default function DietaryRestrictionsForm() {
+export default function DietaryRestrictionsForm({ profileData }) {
   const { updateDietaryRestrictions } = useClientProfile();
+  const { toast } = useToast();
   const [preferences, setPreferences] = useState<string[]>([]);
   const [restrictions, setRestrictions] = useState<string[]>([]);
+
+  // Initialize with existing data from profile
+  useEffect(() => {
+    if (profileData?.Client) {
+      if (profileData.Client.DietaryPreferences) {
+        setPreferences(profileData.Client.DietaryPreferences);
+      }
+      if (profileData.Client.Restrictions) {
+        setRestrictions(profileData.Client.Restrictions);
+      }
+    }
+  }, [profileData]);
 
   const handlePreferenceChange = (id: string) => {
     setPreferences((prev) => {
@@ -62,12 +74,24 @@ export default function DietaryRestrictionsForm() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    updateDietaryRestrictions.mutate({
-      DietaryPreferences: preferences,
-      Restrictions: restrictions,
-    });
+    try {
+      await updateDietaryRestrictions.mutateAsync({
+        DietaryPreferences: preferences,
+        Restrictions: restrictions,
+      });
+      toast({
+        title: "Success",
+        description: "Dietary information updated successfully",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update dietary information",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
