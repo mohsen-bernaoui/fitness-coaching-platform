@@ -14,5 +14,5 @@ router.put(
   "/dietary-restrictions",
   ClientProfileController.updateDietaryRestrictions
 );
-
+router.get("/profile", ClientProfileController.getPersonalInfo);
 module.exports = router;

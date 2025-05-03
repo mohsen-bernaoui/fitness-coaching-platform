@@ -97,5 +97,33 @@ class ClientProfileController {
       });
     }
   }
+
+  // Get personal information
+  async getPersonalInfo(req, res) {
+    try {
+      const { UserInformationId } = req.IDs;
+      const { ClientId } = req.IDs;
+      const client = await Client.findById(ClientId);
+      const personalInfo = await UserInformation.findById(UserInformationId);
+
+      if (!personalInfo) {
+        return res.status(404).json({
+          success: false,
+          message: "User information not found",
+        });
+      }
+
+      res.status(200).json({
+        success: true,
+        Client: client,
+        UserInformation: personalInfo,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: error.message,
+      });
+    }
+  }
 }
 module.exports = new ClientProfileController();
