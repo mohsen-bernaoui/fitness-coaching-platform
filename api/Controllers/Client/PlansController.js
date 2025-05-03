@@ -5,7 +5,6 @@ class ClientPlansController {
   async getWorkoutPlans(req, res) {
     try {
       const { WorkoutPlanIds } = req.IDs;
-      console.log("🚀 ~ ClientPlansController ~ getWorkoutPlans ~ req.IDs:", req.IDs)
 
       const workoutPlans = await WorkoutPlan.find({
         _id: { $in: WorkoutPlanIds },
