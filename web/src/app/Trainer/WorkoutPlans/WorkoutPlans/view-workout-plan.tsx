@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeft, Edit } from "lucide-react";
+import { WorkoutPlanClientAssignment } from "./workout-plan-client-assignment";
 
 export function ViewWorkoutPlan() {
   const { planId } = useParams();
@@ -96,6 +97,12 @@ export function ViewWorkoutPlan() {
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground">{plan.Description}</p>
+          </CardContent>
+          <CardContent>
+            <WorkoutPlanClientAssignment
+              workoutPlanId={planId}
+              workoutPlanTitle={plan.Title}
+            />
           </CardContent>
         </Card>
 

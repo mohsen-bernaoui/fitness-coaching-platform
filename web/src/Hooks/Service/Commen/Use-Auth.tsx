@@ -25,7 +25,7 @@ export const useSignIn = () => {
         if (Role === "ADMIN") {
           navigate("/Admin");
         } else if (Role === "CLIENT") {
-          navigate("/Client");
+          navigate("/Client/Profile");
         } else if (Role === "TRAINER") {
           navigate("/Trainer/Profile");
         } else {
@@ -70,7 +70,7 @@ export const useSignUp = () => {
         if (Role === "ADMIN") {
           navigate("/Admin");
         } else if (Role === "CLIENT") {
-          navigate("/Client");
+          navigate("/Client/Profile");
         } else if (Role === "TRAINER") {
           navigate("/Trainer/Dashboard");
         } else {

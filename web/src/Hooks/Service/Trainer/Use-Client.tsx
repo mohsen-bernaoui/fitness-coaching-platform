@@ -121,6 +121,63 @@ export const useRemoveClient = () => {
     }
   );
 };
+export const useGetUnassignedClients = () => {
+  const { toast } = useToast();
+
+  return useQuery(
+    "unassignedClients",
+    async () => {
+      const response = await axios.get(`${BASE_URL}/unassigned`, {
+        withCredentials: true,
+      });
+      return response.data;
+    },
+    {
+      onError: (error) => {
+        toast({
+          title: "Failed to fetch unassigned clients",
+          description: error.message,
+          variant: "destructive",
+        });
+      },
+    }
+  );
+};
+
+// Assign multiple clients to trainer hook
+export const useAssignClientsToTrainer = () => {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    async (clientIds: string[]) => {
+      const response = await axios.post(
+        `${BASE_URL}/assign`,
+        { clientIds },
+        { withCredentials: true }
+      );
+      return response.data;
+    },
+    {
+      onSuccess: () => {
+        // Invalidate both assigned and unassigned clients queries
+        queryClient.invalidateQueries("trainerClients");
+        queryClient.invalidateQueries("unassignedClients");
+        toast({
+          title: "Clients assigned successfully",
+          variant: "default",
+        });
+      },
+      onError: (error) => {
+        toast({
+          title: "Failed to assign clients",
+          description: error.message,
+          variant: "destructive",
+        });
+      },
+    }
+  );
+};
 
 // Combined hook for backward compatibility
 export const useTrainerClients = () => {
@@ -129,5 +186,7 @@ export const useTrainerClients = () => {
     fetchClientDetails: (clientId) => useGetClientDetails(clientId),
     addClient: useAddClient(),
     removeClient: useRemoveClient(),
+    assignClients: useAssignClientsToTrainer(),
+    fetchUnassignedClients: useGetUnassignedClients(),
   };
 };

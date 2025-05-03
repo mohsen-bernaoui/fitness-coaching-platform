@@ -9,8 +9,15 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
 import { useGetMealPlans } from "@/Hooks/Service/Trainer/Use-MealPlan";
+import { MealPlanClientManagement } from "./meal-plan-client-management";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 interface MealPlansListProps {
   limit?: number;
@@ -19,6 +26,7 @@ interface MealPlansListProps {
 export function MealPlansList({ limit }: MealPlansListProps) {
   const { data: mealPlansResponse, isLoading, error } = useGetMealPlans();
   const [searchQuery, setSearchQuery] = useState("");
+  const [openDialogId, setOpenDialogId] = useState<string | null>(null);
 
   // Safely access the meal plans array from the response
   const mealPlans = mealPlansResponse?.MealPlan ?? [];
@@ -105,23 +113,31 @@ export function MealPlansList({ limit }: MealPlansListProps) {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 self-end md:self-auto">
-                    <div className="flex items-center gap-2">
-                      <Switch
-                        checked={plan.IsActive}
-                        onCheckedChange={() => {}}
-                      />
-                      <span className="text-sm">
-                        {plan.IsActive ? "Active" : "Inactive"}
-                      </span>
-                    </div>
                     <Button variant="outline" size="sm" asChild>
-                      <Link to={`/Trainer/Meal-Plans/Edit/${plan._id}`}>Edit</Link>
+                      <Link to={`/Trainer/Meal-Plans/Edit/${plan._id}`}>
+                        Edit
+                      </Link>
                     </Button>
                     <Button variant="ghost" size="sm" asChild>
                       <Link to={`/Trainer/Meal-Plans/View/${plan._id}`}>
                         View
                       </Link>
                     </Button>
+                    <Dialog
+                      open={openDialogId === plan._id}
+                      onOpenChange={(isOpen) =>
+                        setOpenDialogId(isOpen ? plan._id : null)
+                      }
+                    >
+                      <DialogTrigger asChild>
+                        <Button variant="outline" size="sm">
+                          Manage Clients
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="sm:max-w-[625px]">
+                        <MealPlanClientManagement mealPlanId={plan._id} />
+                      </DialogContent>
+                    </Dialog>
                   </div>
                 </div>
               ))}

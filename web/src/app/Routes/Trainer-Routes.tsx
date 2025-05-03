@@ -1,5 +1,5 @@
 import ClientsPage from "../Trainer/Clients/page";
-
+import AddClientsPage from "../Trainer/Clients/Clients/add-clients-page";
 // Profile
 import ProfilePage from "../Trainer/Profile/page";
 import EditProfilePage from "../Trainer/Profile/Profile Form/page";
@@ -8,7 +8,7 @@ import EditProfilePage from "../Trainer/Profile/Profile Form/page";
 import MealPlansPage from "../Trainer/MealPlans/page";
 import CreateMealPlan from "../Trainer/MealPlans/Meals/create-meal-plan";
 import EditMealPlan from "../Trainer/MealPlans/Meals/edit-meal-plan";
-import ViewMealPlan from "../Trainer/MealPlans/Meals/Trainer/view-meal-plan";
+import ViewMealPlan from "../Trainer/MealPlans/Meals/view-meal-plan";
 // Workout Plans
 import WorkoutPlansPage from "../Trainer/WorkoutPlans/page";
 import { CreateWorkoutPlan } from "../Trainer/WorkoutPlans/WorkoutPlans/create-workout-plan";
@@ -23,6 +23,10 @@ const TrainerRoutes = [
   {
     path: "Clients",
     element: <ClientsPage />,
+  },
+  {
+    path: "Clients/AddClient",
+    element: <AddClientsPage />,
   },
 
   // Meal Plans

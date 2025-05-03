@@ -29,10 +29,20 @@ export function ClientSelector({
   const [open, setOpen] = useState(false);
   const { data, isLoading } = useGetClients();
 
-  // Use the data from the query or fallback to an empty array
-  const clients = data?.clients ?? [];
+  // Combine client data with user information
+  const combinedClients = (data?.Clients ?? []).map((client) => {
+    const userInfo = (data?.UserInformations ?? []).find(
+      (info) => info.User === client.User
+    );
+    return {
+      ...client,
+      name: userInfo
+        ? `${userInfo.FirstName} ${userInfo.LastName}`
+        : `Client ${client._id}`,
+    };
+  });
 
-  const selectedClient = clients.find(
+  const selectedClient = combinedClients.find(
     (client) => client._id === selectedClientId
   );
 
@@ -57,7 +67,7 @@ export function ClientSelector({
               {isLoading ? "Loading clients..." : "No client found."}
             </CommandEmpty>
             <CommandGroup>
-              {clients.map((client) => (
+              {combinedClients.map((client) => (
                 <CommandItem
                   key={client._id}
                   value={client._id}

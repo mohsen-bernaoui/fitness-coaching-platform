@@ -125,6 +125,98 @@ export const useToggleWorkoutPlanStatus = () => {
   );
 };
 
+// Manage client workout plans (assign/remove)
+export const useManageClientWorkoutPlan = () => {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    async ({
+      workoutPlanId,
+      clientIds,
+      action,
+    }: {
+      workoutPlanId: string;
+      clientIds: string[];
+      action: "assign" | "remove";
+    }) => {
+      const response = await axios.post(
+        `${BASE_URL}/workout-plans/manage`,
+        { workoutPlanId, clientIds, action },
+        { withCredentials: true }
+      );
+      return response.data;
+    },
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries("workoutPlans");
+        queryClient.invalidateQueries("clientWorkoutPlans");
+        toast({
+          title: "Workout plan assignment updated",
+          variant: "default",
+        });
+      },
+      onError: (error) => {
+        toast({
+          title: "Failed to update assignment",
+          description: error.message,
+          variant: "destructive",
+        });
+      },
+    }
+  );
+};
+
+// Get clients with specific workout plan
+export const useGetClientsWithWorkoutPlan = (workoutPlanId: string) => {
+  const { toast } = useToast();
+
+  return useQuery(
+    ["clientWorkoutPlans", workoutPlanId],
+    async () => {
+      const response = await axios.get(
+        `${BASE_URL}/workout-plans/${workoutPlanId}/clients`,
+        { withCredentials: true }
+      );
+      return response.data;
+    },
+    {
+      enabled: !!workoutPlanId,
+      onError: (error) => {
+        toast({
+          title: "Failed to fetch clients",
+          description: error.message,
+          variant: "destructive",
+        });
+      },
+    }
+  );
+};
+
+// Get all clients with their workout plans
+export const useGetAllClientsWorkoutPlans = () => {
+  const { toast } = useToast();
+
+  return useQuery(
+    "allClientWorkoutPlans",
+    async () => {
+      const response = await axios.get(`${BASE_URL}/clients/workout-plans`, {
+        withCredentials: true,
+      });
+      return response.data;
+    },
+    {
+      onError: (error) => {
+        toast({
+          title: "Failed to fetch client workout plans",
+          description: error.message,
+          variant: "destructive",
+        });
+      },
+    }
+  );
+};
+
 // Combined hook for convenience
 export const useTrainerWorkoutPlans = () => {
   return {
@@ -132,5 +224,9 @@ export const useTrainerWorkoutPlans = () => {
     updateWorkoutPlan: useUpdateWorkoutPlan(),
     getWorkoutPlans: useGetWorkoutPlans(),
     toggleWorkoutPlanStatus: useToggleWorkoutPlanStatus(),
+    manageClientWorkoutPlan: useManageClientWorkoutPlan(),
+    getClientsWithWorkoutPlan: (workoutPlanId: string) =>
+      useGetClientsWithWorkoutPlan(workoutPlanId),
+    getAllClientsWorkoutPlans: useGetAllClientsWorkoutPlans(),
   };
 };
