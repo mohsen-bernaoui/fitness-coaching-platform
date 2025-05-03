@@ -74,7 +74,7 @@ const NAV_ITEMS = [
   {
     icon: <LineChart className="h-4 w-4" />,
     label: "Progress Tracking",
-    href: "/Admin/progress-tracking",
+    href: "/Admin/Progress-Tracking",
   },
 ];
 

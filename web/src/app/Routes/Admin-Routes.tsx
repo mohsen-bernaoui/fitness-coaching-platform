@@ -3,7 +3,7 @@ import { ClientsPage } from "../Admin/Clients/clients";
 import { MealPlansPage } from "../Admin/Meal-Plans/meal-plans";
 import { TrainersPage } from "../Admin/Trainers/trainers";
 import { WorkoutPlansPage } from "../Admin/Workout-Plans/workout-plans";
-
+import { ProgressTrackingPage } from "../Admin/Progress-Tracking/progress-tracking-page";
 const Admin = [
   {
     path: "Dashboard",
@@ -25,5 +25,10 @@ const Admin = [
     path: "Meal-Plans",
     element: <MealPlansPage />,
   },
+  {
+    path: "Progress-Tracking",
+    element: <ProgressTrackingPage />,
+  },
+
 ];
 export default Admin;
