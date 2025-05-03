@@ -23,7 +23,7 @@ export const useSignIn = () => {
         queryClient.setQueryData("user", data);
         const Role = data.Role;
         if (Role === "ADMIN") {
-          navigate("/Admin");
+          navigate("/Admin/Dashboard");
         } else if (Role === "CLIENT") {
           navigate("/Client/Profile");
         } else if (Role === "TRAINER") {

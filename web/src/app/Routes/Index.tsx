@@ -9,6 +9,9 @@ import TrainerLayout from "../Trainer/Layout";
 import Client from "./Client-Routes";
 import ClientLayout from "../Client/Layout";
 
+import Admin from "./Admin-Routes";
+import AdminLayout from "../Admin/Layout";
+
 const Routes = createBrowserRouter([
   {
     path: "/",
@@ -24,6 +27,11 @@ const Routes = createBrowserRouter([
     path: "/Trainer/*",
     element: <TrainerLayout />,
     children: Trainer,
+  },
+  {
+    path: "/Admin/*",
+    element: <AdminLayout />,
+    children: Admin,
   },
 ]);
 export default Routes;
