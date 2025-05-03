@@ -9,8 +9,25 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { useSignOut } from "@/Hooks/Service/Commen/Use-Auth";
+import { useToast } from "@/Hooks/UI/use-toast";
 
-const Header= () => {
+const Header = () => {
+  const { toast } = useToast();
+  const { mutate: signOut } = useSignOut();
+
+  const handleLogout = () => {
+    signOut(undefined, {
+      onError: () => {
+        toast({
+          title: "Logout Failed",
+          description: "An error occurred while logging out.",
+          variant: "destructive",
+        });
+      },
+    });
+  };
+
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background px-4 md:px-6">
       <div className="flex items-center md:hidden">
@@ -35,11 +52,12 @@ const Header= () => {
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Log out</DropdownMenuItem>
+            <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
     </header>
   );
 };
+
 export default Header;

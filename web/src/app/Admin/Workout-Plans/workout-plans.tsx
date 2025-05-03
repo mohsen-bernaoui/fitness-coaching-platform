@@ -1,168 +1,181 @@
 import type React from "react";
 import { useState } from "react";
-import { useGetAllWorkoutPlans } from "@/Hooks/Service/Admin/useAdminWorkoutPlans";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+  WorkoutPlanList,
+  type WorkoutPlanData,
+} from "./workout-plans/workout-plan-list";
+import { WorkoutPlanListHeader } from "./workout-plans/workout-plan-list-header";
+import { WorkoutPlanDetails } from "./workout-plans/workout-plan-details";
+import { WorkoutPlanForm } from "./workout-plans/workout-plan-form";
+import { WorkoutPlanAssignDialog } from "./workout-plans/workout-plan-assign-dialog";
+import { useDeleteWorkoutPlan } from "@/Hooks/Service/Admin/useAdminWorkoutPlans";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import { MoreHorizontal, Search, Dumbbell, Filter } from "lucide-react";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export const WorkoutPlansPage: React.FC = () => {
-  const { data, isLoading } = useGetAllWorkoutPlans();
-  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedPlan, setSelectedPlan] = useState<WorkoutPlanData | null>(
+    null
+  );
+  const [isViewingDetails, setIsViewingDetails] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
+  const [isAssigning, setIsAssigning] = useState(false);
+  const [planToDelete, setPlanToDelete] = useState<WorkoutPlanData | null>(
+    null
+  );
 
-  const workoutPlans = data?.WorkoutPlans ?? [];
+  const deleteWorkoutPlan = useDeleteWorkoutPlan();
 
-  // Filter workout plans based on search term
-  const filteredWorkoutPlans = workoutPlans.filter((plan) => {
-    return plan.Title.toLowerCase().includes(searchTerm.toLowerCase());
-  });
+  const handleViewDetails = (plan: WorkoutPlanData) => {
+    setSelectedPlan(plan);
+    setIsViewingDetails(true);
+  };
+
+  const handleEditPlan = (plan: WorkoutPlanData) => {
+    setSelectedPlan(plan);
+    setIsEditing(true);
+  };
+
+  const handleAssignPlan = (plan: WorkoutPlanData) => {
+    setSelectedPlan(plan);
+    setIsAssigning(true);
+  };
+
+  const handleDeletePlan = (plan: WorkoutPlanData) => {
+    setPlanToDelete(plan);
+  };
+
+  const handleAddWorkoutPlan = () => {
+    setIsCreating(true);
+  };
+
+  const handleFormSuccess = () => {
+    setIsEditing(false);
+    setIsCreating(false);
+    setIsViewingDetails(false);
+    setIsAssigning(false);
+    setSelectedPlan(null);
+  };
+
+  const handleFormCancel = () => {
+    setIsEditing(false);
+    setIsCreating(false);
+    setIsAssigning(false);
+  };
+
+  const confirmDelete = () => {
+    if (planToDelete) {
+      deleteWorkoutPlan.mutate(planToDelete._id, {
+        onSuccess: () => {
+          setPlanToDelete(null);
+        },
+      });
+    }
+  };
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Workout Plans</h1>
-          <p className="text-muted-foreground">
-            Manage and view all workout plans in the system.
-          </p>
-        </div>
-        <Button>
-          <Dumbbell className="mr-2 h-4 w-4" />
-          Create Workout Plan
-        </Button>
-      </div>
+      <WorkoutPlanListHeader onAddWorkoutPlan={handleAddWorkoutPlan} />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>All Workout Plans</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="mb-4 flex flex-col gap-4 md:flex-row">
-            <div className="relative flex-1">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input
-                type="search"
-                placeholder="Search workout plans..."
-                className="pl-8"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-            <Button variant="outline" className="w-full md:w-auto">
-              <Filter className="mr-2 h-4 w-4" />
-              Filter
-            </Button>
-          </div>
+      <WorkoutPlanList
+        onViewDetails={handleViewDetails}
+        onEditPlan={handleEditPlan}
+        onAssignPlan={handleAssignPlan}
+        onDeletePlan={handleDeletePlan}
+      />
 
-          {isLoading ? (
-            <div className="space-y-2">
-              <Skeleton className="h-8 w-full" />
-              <Skeleton className="h-8 w-full" />
-              <Skeleton className="h-8 w-full" />
-              <Skeleton className="h-8 w-full" />
-              <Skeleton className="h-8 w-full" />
-            </div>
-          ) : (
-            <div className="rounded-md border">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Title</TableHead>
-                    <TableHead>Difficulty</TableHead>
-                    <TableHead>Duration</TableHead>
-                    <TableHead>Created By</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="w-[80px]"></TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredWorkoutPlans.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={6} className="h-24 text-center">
-                        No workout plans found.
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    filteredWorkoutPlans.map((plan) => (
-                      <TableRow key={plan._id}>
-                        <TableCell className="font-medium">
-                          {plan.Title}
-                        </TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="capitalize">
-                            {plan.Difficulty ?? "Not set"}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          {plan.DurationWeeks
-                            ? `${plan.DurationWeeks} weeks`
-                            : "Not specified"}
-                        </TableCell>
-                        <TableCell>
-                          {plan.CreatedBy
-                            ? typeof plan.CreatedBy === "string"
-                              ? plan.CreatedBy
-                              : `${plan.CreatedBy.User?.FirstName ?? ""} ${
-                                  plan.CreatedBy.User?.LastName ?? ""
-                                }`
-                            : "Unknown"}
-                        </TableCell>
-                        <TableCell>
-                          <Badge
-                            variant={plan.IsActive ? "default" : "secondary"}
-                          >
-                            {plan.IsActive ? "Active" : "Inactive"}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" className="h-8 w-8 p-0">
-                                <span className="sr-only">Open menu</span>
-                                <MoreHorizontal className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                              <DropdownMenuItem>View details</DropdownMenuItem>
-                              <DropdownMenuItem>Edit plan</DropdownMenuItem>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem>
-                                Assign to clients
-                              </DropdownMenuItem>
-                              <DropdownMenuItem className="text-destructive">
-                                Delete plan
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  )}
-                </TableBody>
-              </Table>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      {/* View Workout Plan Details Dialog */}
+      {isViewingDetails && selectedPlan && (
+        <Dialog open={isViewingDetails} onOpenChange={setIsViewingDetails}>
+          <DialogContent className="max-w-4xl">
+            <DialogHeader>
+              <DialogTitle>Workout Plan Details</DialogTitle>
+            </DialogHeader>
+            <WorkoutPlanDetails planId={selectedPlan._id} />
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Edit Workout Plan Dialog */}
+      {isEditing && selectedPlan && (
+        <Dialog open={isEditing} onOpenChange={setIsEditing}>
+          <DialogContent className="max-w-4xl">
+            <DialogHeader>
+              <DialogTitle>Edit Workout Plan</DialogTitle>
+            </DialogHeader>
+            <WorkoutPlanForm
+              planId={selectedPlan._id}
+              initialData={selectedPlan}
+              onSuccess={handleFormSuccess}
+              onCancel={handleFormCancel}
+            />
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Create Workout Plan Dialog */}
+      {isCreating && (
+        <Dialog open={isCreating} onOpenChange={setIsCreating}>
+          <DialogContent className="max-w-4xl">
+            <DialogHeader>
+              <DialogTitle>Create New Workout Plan</DialogTitle>
+            </DialogHeader>
+            <WorkoutPlanForm
+              onSuccess={handleFormSuccess}
+              onCancel={handleFormCancel}
+            />
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Assign Workout Plan Dialog */}
+      {isAssigning && selectedPlan && (
+        <WorkoutPlanAssignDialog
+          plan={selectedPlan}
+          onSuccess={handleFormSuccess}
+          onCancel={handleFormCancel}
+        />
+      )}
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog
+        open={!!planToDelete}
+        onOpenChange={() => setPlanToDelete(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete the workout plan{" "}
+              <span className="font-medium">{planToDelete?.Title}</span> and
+              remove it from all assigned clients. This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={confirmDelete}
+              className="bg-destructive text-destructive-foreground"
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };

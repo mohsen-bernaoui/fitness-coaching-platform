@@ -28,7 +28,7 @@ export const MealPlansPage: React.FC = () => {
   const { data, isLoading } = useGetAllMealPlans();
   const [searchTerm, setSearchTerm] = useState("");
 
-  const mealPlans = data?.MealPlans ?? [];
+  const mealPlans = data?.MealPlans || [];
 
   // Filter meal plans based on search term
   const filteredMealPlans = mealPlans.filter((plan) => {
@@ -120,8 +120,8 @@ export const MealPlansPage: React.FC = () => {
                           {plan.CreatedBy
                             ? typeof plan.CreatedBy === "string"
                               ? plan.CreatedBy
-                              : `${plan.CreatedBy.User?.FirstName ?? ""} ${
-                                  plan.CreatedBy.User?.LastName ?? ""
+                              : `${plan.CreatedBy.User?.FirstName || ""} ${
+                                  plan.CreatedBy.User?.LastName || ""
                                 }`
                             : "Unknown"}
                         </TableCell>

@@ -3,12 +3,10 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   BarChart3,
-  Users,
   UserCog,
   Dumbbell,
   Utensils,
   LineChart,
-  Settings,
   Menu,
   X,
 } from "lucide-react";
@@ -77,11 +75,6 @@ const NAV_ITEMS = [
     icon: <LineChart className="h-4 w-4" />,
     label: "Progress Tracking",
     href: "/Admin/progress-tracking",
-  },
-  {
-    icon: <Settings className="h-4 w-4" />,
-    label: "Settings",
-    href: "/Admin/settings",
   },
 ];
 
