@@ -10,6 +10,8 @@ import {
 import WorkoutPlansSection from "/workout-plans-section";
 import MealPlansSection from "./meal-plans-section";
 import ProgressTrackingSection from "./progress-tracking-section";
+import testingfakepaths from "./fakepath";
+
 import ProfileSection from "./profile-section";
 import { useClientProfileQuery } from "@/Hooks/Service/Client/Use-Profile";
 import { Button } from "@/components/ui/button";

@@ -7,7 +7,7 @@
 
     /* Bundler mode */
     "moduleResolution": "Bundler",
-    "allowImportingTsExtensions": true,
+    "allowImportingTsExtensions": false,
     "isolatedModules": true,
     "moduleDetection": "force",
     "noEmit": true,
@@ -17,7 +17,13 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+    "allowUnusedLabels": false, // Error on unused labels
+    "allowUnreachableCode": false, // Error on unreachable code
+    "noImplicitReturns": true, // Error when not all code paths return a value
+    "noUncheckedIndexedAccess": true, // Checks if imported object properties exist
+    "exactOptionalPropertyTypes": true, // Stricter optional properties
+    "forceConsistentCasingInFileNames": true // Prevents case-sensitive import errors
   },
   "include": ["vite.config.ts"]
 }

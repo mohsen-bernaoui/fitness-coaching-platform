@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useClientProfileQuery } from "@/Hooks/Service/Client/Use-Profile";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,7 +26,6 @@ import WorkoutPreferencesForm from "./workout-preferences-form";
 import DietaryRestrictionsForm from "./dietary-restrictions-form";
 
 export default function ClientProfilePage() {
-  const navigate = useNavigate();
   const { data: profileData, isLoading } = useClientProfileQuery();
   const [activeTab, setActiveTab] = useState("overview");
   const [editMode, setEditMode] = useState(false);
