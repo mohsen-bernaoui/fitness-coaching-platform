@@ -1,4 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
+import RequireRole from "./require-role";
 
 import Public from "./Public-Routes";
 import PublicLayout from "../Public/Layout";
@@ -20,17 +21,29 @@ const Routes = createBrowserRouter([
   },
   {
     path: "/Client/*",
-    element: <ClientLayout />,
+    element: (
+      <RequireRole role="CLIENT">
+        <ClientLayout />
+      </RequireRole>
+    ),
     children: Client,
   },
   {
     path: "/Trainer/*",
-    element: <TrainerLayout />,
+    element: (
+      <RequireRole role="TRAINER">
+        <TrainerLayout />
+      </RequireRole>
+    ),
     children: Trainer,
   },
   {
     path: "/Admin/*",
-    element: <AdminLayout />,
+    element: (
+      <RequireRole role="ADMIN">
+        <AdminLayout />
+      </RequireRole>
+    ),
     children: Admin,
   },
 ]);

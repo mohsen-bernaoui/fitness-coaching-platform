@@ -2,7 +2,7 @@ import axios from "axios";
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/trainer/clients";
+const BASE_URL = "/api/trainer/clients";
 
 // Get all assigned clients hook
 export const useGetClients = () => {
@@ -17,7 +17,7 @@ export const useGetClients = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch clients",
           description: error.message,
@@ -36,7 +36,7 @@ export const useGetClientDetails = (clientId) => {
     ["clientDetails", clientId],
     async () => {
       const response = await axios.get(
-        `${BASE_URL}/getClientDetails/${clientId}`,
+        `${BASE_URL}/clients/${clientId}`,
         {
           withCredentials: true,
         }
@@ -45,7 +45,7 @@ export const useGetClientDetails = (clientId) => {
     },
     {
       enabled: !!clientId,
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch client details",
           description: error.message,
@@ -62,9 +62,9 @@ export const useAddClient = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (clientId) => {
+    async (clientId: any) => {
       const response = await axios.post(
-        `${BASE_URL}/addClient`,
+        `${BASE_URL}/clients`,
         { clientId },
         { withCredentials: true }
       );
@@ -78,7 +78,7 @@ export const useAddClient = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to add client",
           description: error.message,
@@ -95,9 +95,9 @@ export const useRemoveClient = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (clientId) => {
+    async (clientId: any) => {
       const response = await axios.delete(
-        `${BASE_URL}/removeClient/${clientId}`,
+        `${BASE_URL}/clients/${clientId}`,
         { withCredentials: true }
       );
       return response.data;
@@ -111,7 +111,7 @@ export const useRemoveClient = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to remove client",
           description: error.message,
@@ -133,7 +133,7 @@ export const useGetUnassignedClients = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch unassigned clients",
           description: error.message,
@@ -168,7 +168,7 @@ export const useAssignClientsToTrainer = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to assign clients",
           description: error.message,

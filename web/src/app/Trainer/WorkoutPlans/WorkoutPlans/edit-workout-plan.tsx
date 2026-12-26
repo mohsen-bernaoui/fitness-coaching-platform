@@ -193,7 +193,7 @@ export function EditWorkoutPlan() {
                   handleSelectChange("Difficulty", value)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="Difficulty">
                   <SelectValue placeholder="Select difficulty" />
                 </SelectTrigger>
                 <SelectContent>
@@ -250,8 +250,8 @@ export function EditWorkoutPlan() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Exercise Name</Label>
-                  <Input
+                  <Label htmlFor={`exercise-name-${index}`}>Exercise Name</Label>
+                  <Input id={`exercise-name-${index}`}
                     value={exercise.Name}
                     onChange={(e) =>
                       handleExerciseChange(index, "Name", e.target.value)
@@ -261,8 +261,8 @@ export function EditWorkoutPlan() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Muscle Groups</Label>
-                  <Input
+                  <Label htmlFor={`muscle-groups-${index}`}>Muscle Groups</Label>
+                  <Input id={`muscle-groups-${index}`}
                     value={exercise.MuscleGroups.join(", ")}
                     onChange={(e) =>
                       handleExerciseChange(
@@ -277,8 +277,8 @@ export function EditWorkoutPlan() {
               </div>
 
               <div className="space-y-2">
-                <Label>Description</Label>
-                <Textarea
+                <Label htmlFor={`description-${index}`}>Description</Label>
+                <Textarea id={`description-${index}`}
                   value={exercise.Description}
                   onChange={(e) =>
                     handleExerciseChange(index, "Description", e.target.value)
@@ -289,8 +289,8 @@ export function EditWorkoutPlan() {
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="space-y-2">
-                  <Label>Sets</Label>
-                  <Input
+                  <Label htmlFor={`sets-${index}`}>Sets</Label>
+                  <Input id={`sets-${index}`}
                     type="number"
                     min="1"
                     value={exercise.Sets}
@@ -306,8 +306,8 @@ export function EditWorkoutPlan() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Reps</Label>
-                  <Input
+                  <Label htmlFor={`reps-${index}`}>Reps</Label>
+                  <Input id={`reps-${index}`}
                     type="number"
                     min="0"
                     value={exercise.Reps}
@@ -323,8 +323,8 @@ export function EditWorkoutPlan() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Duration (sec)</Label>
-                  <Input
+                  <Label htmlFor={`duration-sec-${index}`}>Duration (sec)</Label>
+                  <Input id={`duration-sec-${index}`}
                     type="number"
                     min="0"
                     value={exercise.Duration}
@@ -339,8 +339,8 @@ export function EditWorkoutPlan() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Rest (sec)</Label>
-                  <Input
+                  <Label htmlFor={`rest-sec-${index}`}>Rest (sec)</Label>
+                  <Input id={`rest-sec-${index}`}
                     type="number"
                     min="0"
                     value={exercise.RestPeriod}
@@ -357,8 +357,8 @@ export function EditWorkoutPlan() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Video URL</Label>
-                  <Input
+                  <Label htmlFor={`video-url-${index}`}>Video URL</Label>
+                  <Input id={`video-url-${index}`}
                     type="url"
                     value={exercise.VideoUrl}
                     onChange={(e) =>
@@ -369,8 +369,8 @@ export function EditWorkoutPlan() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Image URL</Label>
-                  <Input
+                  <Label htmlFor={`image-url-${index}`}>Image URL</Label>
+                  <Input id={`image-url-${index}`}
                     type="url"
                     value={exercise.ImageUrl}
                     onChange={(e) =>

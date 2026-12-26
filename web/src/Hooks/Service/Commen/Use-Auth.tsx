@@ -4,7 +4,7 @@ import { useToast } from "@/Hooks/UI/use-toast";
 import { useNavigate } from "react-router-dom";
 import UserInformation from "../../../Types/User/UserInformation";
 
-const URL = "http://localhost:3000/common/auth";
+const URL = "/api/common/auth";
 
 export const useSignIn = () => {
   const queryClient = useQueryClient();
@@ -20,12 +20,12 @@ export const useSignIn = () => {
     },
     {
       onSuccess: (data) => {
-        queryClient.setQueryData("user", data);
+        queryClient.clear();
         const Role = data.Role;
         if (Role === "ADMIN") {
           navigate("/Admin/Dashboard");
         } else if (Role === "CLIENT") {
-          navigate("/Client/Profile");
+          navigate("/Client/Workout-Plans");
         } else if (Role === "TRAINER") {
           navigate("/Trainer/Profile");
         } else {
@@ -39,7 +39,7 @@ export const useSignIn = () => {
       onError: () => {
         toast({
           title: "Login Failed",
-          description: "Invalid email or password.",
+          description: "Check your email and password, then try again.",
           variant: "destructive",
         });
       },
@@ -65,14 +65,14 @@ export const useSignUp = () => {
     },
     {
       onSuccess: (data) => {
-        queryClient.invalidateQueries("user");
+        queryClient.clear();
         const Role = data.Role;
         if (Role === "ADMIN") {
-          navigate("/Admin");
+          navigate("/Admin/Dashboard");
         } else if (Role === "CLIENT") {
-          navigate("/Client/Profile");
+          navigate("/Client/Workout-Plans");
         } else if (Role === "TRAINER") {
-          navigate("/Trainer/Dashboard");
+          navigate("/Trainer/Profile");
         } else {
           navigate("/404");
         }
@@ -81,10 +81,10 @@ export const useSignUp = () => {
           description: "You have successfully registered.",
         });
       },
-      onError: () => {
+      onError: (error: any) => {
         toast({
           title: "Registration Failed",
-          description: "Email already exists.",
+          description: (axios.isAxiosError(error) && error.response?.data?.message) || "Please try again.",
           variant: "destructive",
         });
       },
@@ -107,7 +107,7 @@ export const useSignOut = () => {
     },
     {
       onSuccess: () => {
-        queryClient.invalidateQueries("user");
+        queryClient.clear();
         localStorage.clear();
         navigate("/");
         toast({

@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 import { useNavigate } from "react-router-dom";
 
-const BASE_URL = "http://localhost:3000/client/profile";
+const BASE_URL = "/api/client/profile";
 
 // Update Personal Information Hook
 export const useUpdatePersonalInfo = () => {
@@ -11,7 +11,7 @@ export const useUpdatePersonalInfo = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (data) => {
+    async (data: any) => {
       const response = await axios.put(`${BASE_URL}/personal-info`, data, {
         withCredentials: true,
       });
@@ -26,7 +26,7 @@ export const useUpdatePersonalInfo = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Update Failed",
           description: error.message,
@@ -43,7 +43,7 @@ export const useSetFitnessGoals = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (goals) => {
+    async (goals: any) => {
       const response = await axios.put(
         `${BASE_URL}/fitness-goals`,
         { FitnessGoals: goals },
@@ -62,7 +62,7 @@ export const useSetFitnessGoals = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Update Failed",
           description: error.message,
@@ -79,7 +79,7 @@ export const useUpdateWorkoutPreferences = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (preferences) => {
+    async (preferences: any) => {
       const response = await axios.put(
         `${BASE_URL}/workout-preferences`,
         { PreferredWorkoutTypes: preferences },
@@ -98,7 +98,7 @@ export const useUpdateWorkoutPreferences = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Update Failed",
           description: error.message,
@@ -115,7 +115,7 @@ export const useUpdateDietaryRestrictions = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async ({ DietaryPreferences, Restrictions }) => {
+    async ({ DietaryPreferences, Restrictions }: any) => {
       const response = await axios.put(
         `${BASE_URL}/dietary-restrictions`,
         { DietaryPreferences, Restrictions },
@@ -134,7 +134,7 @@ export const useUpdateDietaryRestrictions = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Update Failed",
           description: error.message,
@@ -157,7 +157,7 @@ export const useClientProfileQuery = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to load profile",
           description: error.message,

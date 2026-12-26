@@ -52,6 +52,7 @@ export function ClientSelector({
         <Button
           variant="outline"
           role="combobox"
+          aria-label="Choose a client"
           aria-expanded={open}
           className="w-full md:w-[300px] justify-between"
         >

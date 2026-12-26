@@ -61,7 +61,7 @@ export const TrainerDetails: React.FC<TrainerDetailsProps> = ({ trainerId }) => 
               </Badge>
               {Trainer.Rating && Trainer.Rating.average > 0 && (
                 <Badge variant="outline" className="flex items-center gap-1">
-                  <span className="text-yellow-500">★</span> {Trainer.Rating.average.toFixed(1)} ({Trainer.Rating.count}
+                  <span className="text-yellow-700">★</span> {Trainer.Rating.average.toFixed(1)} ({Trainer.Rating.count}
                   )
                 </Badge>
               )}

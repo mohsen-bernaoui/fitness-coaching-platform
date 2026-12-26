@@ -120,7 +120,7 @@ export default function WorkoutProgressForm() {
               </SelectTrigger>
               <SelectContent>
                 {planDetails?.WorkoutPlan?.Exercises?.map((exercise, index) => (
-                  <SelectItem key={index} value={index.toString()}>
+                  <SelectItem key={exercise._id} value={exercise._id}>
                     {exercise.Name}
                   </SelectItem>
                 ))}

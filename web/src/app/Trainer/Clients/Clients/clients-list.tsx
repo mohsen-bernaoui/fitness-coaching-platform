@@ -37,9 +37,9 @@ export function ClientsList({ limit }: ClientsListProps) {
   const clientInfo = clientsResponse?.UserInformations ?? [];
 
   // Combine client data with their information
-  const combinedClients = clients.map((client, index) => ({
+  const combinedClients = clients.map((client: any) => ({
     ...client,
-    UserInformation: clientInfo[index] ?? {},
+    UserInformation: clientInfo.find((info: any) => info.User === client.User) ?? {},
   }));
 
   // Filter clients based on search query
@@ -61,7 +61,7 @@ export function ClientsList({ limit }: ClientsListProps) {
     (client) => client._id === selectedClientId
   );
   const selectedClientInfo = clientInfo.find(
-    (info, index) => clients[index]?._id === selectedClientId
+    (info: any) => info.User === selectedClient?.User
   );
 
   // Modal handlers
@@ -95,7 +95,7 @@ export function ClientsList({ limit }: ClientsListProps) {
     <>
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle>Clients</CardTitle>
               <CardDescription>
@@ -107,6 +107,7 @@ export function ClientsList({ limit }: ClientsListProps) {
                 <input
                   type="text"
                   placeholder="Search clients..."
+                  aria-label="Search clients"
                   className="w-full rounded-md border border-input px-3 py-2 text-sm"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -125,7 +126,7 @@ export function ClientsList({ limit }: ClientsListProps) {
               displayedClients.map((client) => (
                 <div
                   key={client._id}
-                  className="flex items-center justify-between"
+                  className="flex flex-wrap items-center justify-between gap-2"
                 >
                   <div className="flex items-center gap-4">
                     <Avatar>

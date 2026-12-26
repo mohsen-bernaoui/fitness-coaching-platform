@@ -1,20 +1,15 @@
-import { Sidebar } from "./Layout/sidebar";
-import Header from "./Layout/header";
-import { Outlet } from "react-router-dom";
-import Footer from "./Footer/page";
+import { BarChart3, Dumbbell, LineChart, UserCog, Users, Utensils } from "lucide-react";
+import AppShell from "@/components/app-shell";
 
-const Layout = () => {
-  return (
-    <div className="flex h-screen bg-background">
-      <Sidebar />
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <Header />
-        <main className="flex-1 overflow-y-auto p-4 md:p-6">
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
-    </div>
-  );
-};
-export default Layout;
+const PAGES = [
+  { to: "/Admin/Dashboard", label: "Dashboard", icon: BarChart3 },
+  { to: "/Admin/Clients", label: "Clients", icon: Users },
+  { to: "/Admin/Trainers", label: "Trainers", icon: UserCog },
+  { to: "/Admin/Workout-Plans", label: "Workout Plans", icon: Dumbbell },
+  { to: "/Admin/Meal-Plans", label: "Meal Plans", icon: Utensils },
+  { to: "/Admin/Progress-Tracking", label: "Progress Tracking", icon: LineChart },
+];
+
+export default function AdminLayout() {
+  return <AppShell items={PAGES} role="Administrator" />;
+}

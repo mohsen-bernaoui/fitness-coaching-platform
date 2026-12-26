@@ -14,12 +14,13 @@ export default function ProgressTrackingSection() {
 
   return (
     <div>
+      <h1 className="mb-4 text-xl font-semibold">Your Progress</h1>
       <Tabs
         value={activeTab}
         onValueChange={setActiveTab}
         className="space-y-4"
       >
-        <TabsList>
+        <TabsList className="h-auto flex-wrap justify-start">
           <TabsTrigger value="view">View Progress</TabsTrigger>
           <TabsTrigger value="body">Log Body Metrics</TabsTrigger>
           <TabsTrigger value="workout">Log Workout</TabsTrigger>

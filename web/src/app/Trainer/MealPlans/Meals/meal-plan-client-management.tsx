@@ -81,12 +81,10 @@ export function MealPlanClientManagement({
     }
   }, [mealPlansData, clientsData, mealPlanId]);
 
-  const handleAssignmentSuccess = (clientId: string) => {
-    const newClient = availableClients.find((c) => c._id === clientId);
-    if (newClient) {
-      setAssignedClients((prev) => [...prev, newClient]);
-      setAvailableClients((prev) => prev.filter((c) => c._id !== clientId));
-    }
+  const handleAssignmentSuccess = (clientIds: string[]) => {
+    const added = availableClients.filter((c) => clientIds.includes(c._id));
+    setAssignedClients((prev) => [...prev, ...added]);
+    setAvailableClients((prev) => prev.filter((c) => !clientIds.includes(c._id)));
   };
 
   const handleRemovalSuccess = (clientId: string) => {

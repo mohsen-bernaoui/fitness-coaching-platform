@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 import { useNavigate } from "react-router-dom";
 
-const BASE_URL = "http://localhost:3000/trainer/profile";
+const BASE_URL = "/api/trainer/profile";
 
 // Get Trainer Profile Hook
 export const useGetProfile = () => {
@@ -18,7 +18,7 @@ export const useGetProfile = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Profile Fetch Failed",
           description: error.message,
@@ -36,7 +36,7 @@ export const useUpdateProfileInformation = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (data) => {
+    async (data: any) => {
       const response = await axios.put(`${BASE_URL}/professional`, data, {
         withCredentials: true,
       });
@@ -52,7 +52,7 @@ export const useUpdateProfileInformation = () => {
         });
         navigate("/Trainer/Profile");
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Update Failed",
           description: error.message,
@@ -69,7 +69,7 @@ export const useUpdateSocialMedia = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (data) => {
+    async (data: any) => {
       const response = await axios.put(`${BASE_URL}/social-media`, data, {
         withCredentials: true,
       });
@@ -84,7 +84,7 @@ export const useUpdateSocialMedia = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Update Failed",
           description: error.message,

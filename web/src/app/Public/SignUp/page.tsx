@@ -62,25 +62,21 @@ export default function SignupPage() {
   };
 
   const handleSubmit = () => {
-    console.log(
-      "🚀 ~ handleSubmit ~ formData.roleInformation:",
-      formData.roleInformation
-    );
 
     signUp({
       email: formData.email,
       password: formData.password,
       role: formData.role,
-      userInformation: formData.userInformation,
+      userInformation: formData.userInformation as any,
       roleInformation: formData.roleInformation,
-    });
+    } as any);
   };
 
   const updateFormData = (data: Partial<typeof formData>) => {
     setFormData((prev) => ({ ...prev, ...data }));
   };
 
-  const CurrentStepComponent = steps[currentStep].component;
+  const CurrentStepComponent: any = steps[currentStep].component;
 
   return (
     <div className="flex  items-center justify-center p-4">

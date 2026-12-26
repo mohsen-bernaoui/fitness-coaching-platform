@@ -51,17 +51,18 @@ export default function BodyMetricsForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Convert string values to numbers
+    // Only what was filled in: an empty field is "not measured", never zero.
+    const filled = (values: Record<string, string>) =>
+      Object.fromEntries(
+        Object.entries(values)
+          .filter(([, value]) => value !== "")
+          .map(([key, value]) => [key, Number.parseFloat(value)]),
+      );
+    const { BodyMeasurements, ...rest } = metrics;
+    const measured = filled(BodyMeasurements);
     const formattedMetrics = {
-      Weight: Number.parseFloat(metrics.Weight) || 0,
-      BodyFatPercentage: Number.parseFloat(metrics.BodyFatPercentage) || 0,
-      BodyMeasurements: {
-        Chest: Number.parseFloat(metrics.BodyMeasurements.Chest) || 0,
-        Waist: Number.parseFloat(metrics.BodyMeasurements.Waist) || 0,
-        Hips: Number.parseFloat(metrics.BodyMeasurements.Hips) || 0,
-        Arms: Number.parseFloat(metrics.BodyMeasurements.Arms) || 0,
-        Thighs: Number.parseFloat(metrics.BodyMeasurements.Thighs) || 0,
-      },
+      ...filled(rest),
+      ...(Object.keys(measured).length ? { BodyMeasurements: measured } : {}),
     };
 
     logBodyMetrics.mutate(formattedMetrics);

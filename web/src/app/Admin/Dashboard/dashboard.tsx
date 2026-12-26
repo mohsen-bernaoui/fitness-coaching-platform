@@ -67,7 +67,7 @@ export const Dashboard: React.FC = () => {
       </div>
 
       <Tabs defaultValue="growth">
-        <TabsList>
+        <TabsList className="h-auto flex-wrap justify-start">
           <TabsTrigger value="growth">User Growth</TabsTrigger>
           <TabsTrigger value="trainers">Trainer Performance</TabsTrigger>
           <TabsTrigger value="clients">Client Progress</TabsTrigger>

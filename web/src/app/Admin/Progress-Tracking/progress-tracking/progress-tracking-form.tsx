@@ -155,7 +155,8 @@ export const ProgressTrackingForm: React.FC<ProgressTrackingFormProps> = ({
     useGetProgressTrackingById(trackingId || "");
   const updateProgressTracking = useUpdateProgressTracking();
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  // Fields are typed as text and converted to numbers by the schema, so one type cannot describe both.
+  const form = useForm<any>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       Client: "",
@@ -268,10 +269,6 @@ export const ProgressTrackingForm: React.FC<ProgressTrackingFormProps> = ({
           },
         }
       );
-    } else {
-      // Handle create case (not implemented in this example)
-      console.log("Create functionality not implemented", values);
-      onSuccess();
     }
   };
 

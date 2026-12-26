@@ -4,6 +4,7 @@ import { ClientList, type ClientWithInfo } from "./clients/client-list";
 import { ClientListHeader } from "./clients/client-list-header";
 import { ClientDetails } from "./clients/client-details";
 import { ClientForm } from "./clients/client-form";
+import { useDeleteClient } from "@/Hooks/Service/Admin/useAdminClients";
 import {
   Dialog,
   DialogContent,
@@ -22,6 +23,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export const ClientsPage: React.FC = () => {
+  const deleteUser = useDeleteClient();
   const [selectedClient, setSelectedClient] = useState<ClientWithInfo | null>(
     null
   );
@@ -43,7 +45,7 @@ export const ClientsPage: React.FC = () => {
 
   const handleAssignTrainer = (client: ClientWithInfo) => {
     setSelectedClient(client);
-    setIsAssigningTrainer(true);
+    setIsViewingDetails(true);
   };
 
   const handleDeleteClient = (client: ClientWithInfo) => {
@@ -52,19 +54,16 @@ export const ClientsPage: React.FC = () => {
 
   const handleFormSuccess = () => {
     setIsEditing(false);
-    setIsCreating(false);
     setIsViewingDetails(false);
     setSelectedClient(null);
   };
 
   const handleFormCancel = () => {
     setIsEditing(false);
-    setIsCreating(false);
   };
 
   const confirmDelete = () => {
-    // In a real app, you would call a delete mutation here
-    console.log("Deleting client:", clientToDelete?._id);
+    if (clientToDelete) deleteUser.mutate(String(clientToDelete.User));
     setClientToDelete(null);
   };
 

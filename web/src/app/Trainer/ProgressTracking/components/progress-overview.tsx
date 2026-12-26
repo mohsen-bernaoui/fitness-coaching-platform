@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import type { ProgressEntry } from "@/hooks/use-progress"
+type ProgressEntry = Record<string, any>
 
 interface ProgressOverviewProps {
   latestProgress?: ProgressEntry

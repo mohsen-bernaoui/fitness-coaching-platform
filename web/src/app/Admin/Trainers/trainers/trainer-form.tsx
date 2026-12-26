@@ -131,10 +131,6 @@ export const TrainerForm: React.FC<TrainerFormProps> = ({ trainerId, initialData
           },
         },
       )
-    } else {
-      // In a real app, you would have a createTrainer mutation
-      console.log("Create trainer with data:", formData)
-      onSuccess()
     }
   }
 
@@ -202,15 +198,15 @@ export const TrainerForm: React.FC<TrainerFormProps> = ({ trainerId, initialData
               </div>
 
               <div className="space-y-2">
-                <Label>Address</Label>
+                <Label htmlFor="address">Address</Label>
                 <div className="grid grid-cols-2 gap-4">
-                  <Input
+                  <Input id="address"
                     placeholder="Country"
                     value={formData.userInformation.Address.Country}
                     onChange={(e) => handleAddressChange("Country", e.target.value)}
                     required
                   />
-                  <Input
+                  <Input aria-label="State"
                     placeholder="State"
                     value={formData.userInformation.Address.State}
                     onChange={(e) => handleAddressChange("State", e.target.value)}
@@ -218,20 +214,20 @@ export const TrainerForm: React.FC<TrainerFormProps> = ({ trainerId, initialData
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4 mt-2">
-                  <Input
+                  <Input aria-label="City"
                     placeholder="City"
                     value={formData.userInformation.Address.City}
                     onChange={(e) => handleAddressChange("City", e.target.value)}
                     required
                   />
-                  <Input
+                  <Input aria-label="Zip Code"
                     placeholder="Zip Code"
                     value={formData.userInformation.Address.ZipCode}
                     onChange={(e) => handleAddressChange("ZipCode", e.target.value)}
                     required
                   />
                 </div>
-                <Input
+                <Input aria-label="Street"
                   placeholder="Street"
                   className="mt-2"
                   value={formData.userInformation.Address.Street}

@@ -2,7 +2,7 @@ import axios from "axios";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/admin/trainers";
+const BASE_URL = "/api/admin/trainers";
 
 export const useGetAllTrainers = () => {
   const { toast } = useToast();
@@ -16,7 +16,7 @@ export const useGetAllTrainers = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch trainers",
           description: error.message,
@@ -40,7 +40,7 @@ export const useGetTrainerById = (trainerId) => {
     },
     {
       enabled: !!trainerId,
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch trainer details",
           description: error.message,
@@ -56,7 +56,7 @@ export const useUpdateTrainer = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    ({ trainerId, data }) =>
+    ({ trainerId, data }: any) =>
       axios.put(`${BASE_URL}/${trainerId}`, data, {
         withCredentials: true,
       }),
@@ -67,7 +67,7 @@ export const useUpdateTrainer = () => {
           title: "Trainer updated successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to update trainer",
           description: error.message,
@@ -83,7 +83,7 @@ export const useDeleteTrainer = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    (trainerId) =>
+    (trainerId: any) =>
       axios.delete(`${BASE_URL}/${trainerId}`, {
         withCredentials: true,
       }),
@@ -94,7 +94,7 @@ export const useDeleteTrainer = () => {
           title: "Trainer deleted successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to delete trainer",
           description: error.message,

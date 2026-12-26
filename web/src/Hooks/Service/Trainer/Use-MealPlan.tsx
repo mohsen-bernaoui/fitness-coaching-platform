@@ -2,7 +2,7 @@ import axios from "axios";
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/trainer/meal-plans";
+const BASE_URL = "/api/trainer/meal-plans";
 
 // Create meal plan
 export const useCreateMealPlan = () => {
@@ -10,7 +10,7 @@ export const useCreateMealPlan = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (data) => {
+    async (data: any) => {
       const response = await axios.post(`${BASE_URL}/meal-plans`, data, {
         withCredentials: true,
       });
@@ -24,7 +24,7 @@ export const useCreateMealPlan = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to create meal plan",
           description: error.message,
@@ -41,7 +41,7 @@ export const useUpdateMealPlan = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async ({ mealPlanId, updateData }) => {
+    async ({ mealPlanId, updateData }: any) => {
       const response = await axios.put(
         `${BASE_URL}/${mealPlanId}`,
         updateData,
@@ -59,7 +59,7 @@ export const useUpdateMealPlan = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to update meal plan",
           description: error.message,
@@ -83,7 +83,7 @@ export const useGetMealPlans = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch meal plans",
           description: error.message,
@@ -123,7 +123,7 @@ export const useAssignMealPlanToClients = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to assign meal plan",
           description: error.message,
@@ -162,7 +162,7 @@ export const useRemoveMealPlanFromClients = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to remove meal plan",
           description: error.message,
@@ -187,7 +187,7 @@ export const useGetClientMealPlans = (clientId: string) => {
     },
     {
       enabled: !!clientId,
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch client meal plans",
           description: error.message,

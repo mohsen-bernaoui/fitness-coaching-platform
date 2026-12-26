@@ -167,7 +167,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
         <div className="mb-4 flex flex-col gap-4 md:flex-row">
           <div className="relative flex-1">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
+            <Input aria-label="Search meal plans by title or description"
               type="search"
               placeholder="Search meal plans by title or description..."
               className="pl-8"

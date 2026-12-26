@@ -28,7 +28,7 @@ export interface ClientWithInfo {
   PreferredWorkoutTypes?: string[]
   DietaryPreferences?: string[]
   Restrictions?: string[]
-  lastActive?: Date
+  Active?: boolean
   info?: {
     FirstName: string
     LastName: string
@@ -98,8 +98,8 @@ export const ClientList: React.FC<ClientListProps> = ({
 
     const matchesActiveStatus =
       !filters.status ||
-      (filters.status === "active" && client.lastActive) ||
-      (filters.status === "inactive" && !client.lastActive)
+      (filters.status === "active" && client.Active) ||
+      (filters.status === "inactive" && !client.Active)
 
     return matchesSearch && matchesFitnessLevel && matchesTrainerStatus && matchesActiveStatus
   })
@@ -130,7 +130,7 @@ export const ClientList: React.FC<ClientListProps> = ({
         <div className="mb-4 flex flex-col gap-4 md:flex-row">
           <div className="relative flex-1">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
+            <Input aria-label="Search clients by name"
               type="search"
               placeholder="Search clients by name..."
               className="pl-8"
@@ -196,8 +196,8 @@ export const ClientList: React.FC<ClientListProps> = ({
                         {client.Trainer ? <Badge>Assigned</Badge> : <Badge variant="outline">Unassigned</Badge>}
                       </TableCell>
                       <TableCell>
-                        <Badge variant={client.lastActive ? "default" : "secondary"}>
-                          {client.lastActive ? "Active" : "Inactive"}
+                        <Badge variant={client.Active ? "default" : "secondary"}>
+                          {client.Active ? "Active" : "Inactive"}
                         </Badge>
                       </TableCell>
                       <TableCell>

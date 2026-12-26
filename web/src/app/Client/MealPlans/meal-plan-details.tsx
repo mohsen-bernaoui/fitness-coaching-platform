@@ -74,7 +74,7 @@ export default function MealPlanDetails({ plan }: MealPlanDetailsProps) {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center">
-                <Wheat className="mr-2 h-4 w-4 text-amber-500" />
+                <Wheat className="mr-2 h-4 w-4 text-amber-700" />
                 <span>Carbs</span>
               </div>
               <span className="font-medium">{plan.Macros.Carbs}g</span>
@@ -85,7 +85,7 @@ export default function MealPlanDetails({ plan }: MealPlanDetailsProps) {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center">
-                <Oil className="mr-2 h-4 w-4 text-yellow-500" />
+                <Oil className="mr-2 h-4 w-4 text-yellow-700" />
                 <span>Fats</span>
               </div>
               <span className="font-medium">{plan.Macros.Fats}g</span>
@@ -108,7 +108,7 @@ export default function MealPlanDetails({ plan }: MealPlanDetailsProps) {
                     </CardDescription>
                   </div>
                   <Badge variant="outline" className="flex items-center">
-                    <Flame className="mr-1 h-3 w-3 text-orange-500" />
+                    <Flame className="mr-1 h-3 w-3 text-orange-700" />
                     {meal.Calories} cal
                   </Badge>
                 </div>

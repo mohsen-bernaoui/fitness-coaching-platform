@@ -166,7 +166,7 @@ export default function TrainerProfileView() {
           <div className="flex items-center gap-2">
             <span className="text-muted-foreground">Available for hire:</span>
             {Trainer?.AvailableForHire ? (
-              <div className="flex items-center gap-1 text-green-600">
+              <div className="flex items-center gap-1 text-green-700">
                 <CheckCircle className="h-4 w-4" />
                 <span>Yes</span>
               </div>

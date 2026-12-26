@@ -160,7 +160,8 @@ export default function CreateMealPlan() {
         <Button
           variant="ghost"
           size="icon"
-          onClick={() => navigate("/Trainer/Meal-Plans/Create")}
+          aria-label="Back to meal plans"
+          onClick={() => navigate("/Trainer/Meal-Plans")}
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
@@ -351,7 +352,7 @@ export default function CreateMealPlan() {
                             setCurrentMeal({ ...currentMeal, MealType: value })
                           }
                         >
-                          <SelectTrigger>
+                          <SelectTrigger id="MealType">
                             <SelectValue placeholder="Select meal type" />
                           </SelectTrigger>
                           <SelectContent>
@@ -450,8 +451,8 @@ export default function CreateMealPlan() {
                     {currentMeal.Ingredients.map((ingredient, index) => (
                       <div key={index} className="flex items-end gap-2">
                         <div className="flex-1 space-y-2">
-                          <Label>Ingredient Name</Label>
-                          <Input
+                          <Label htmlFor={`ingredient-name-${index}`}>Ingredient Name</Label>
+                          <Input id={`ingredient-name-${index}`}
                             value={ingredient.Name}
                             onChange={(e) =>
                               handleIngredientChange(
@@ -464,8 +465,8 @@ export default function CreateMealPlan() {
                           />
                         </div>
                         <div className="w-20 space-y-2">
-                          <Label>Amount</Label>
-                          <Input
+                          <Label htmlFor={`amount-${index}`}>Amount</Label>
+                          <Input id={`amount-${index}`}
                             type="number"
                             value={ingredient.Amount}
                             onChange={(e) =>
@@ -479,14 +480,14 @@ export default function CreateMealPlan() {
                           />
                         </div>
                         <div className="w-20 space-y-2">
-                          <Label>Unit</Label>
+                          <Label htmlFor="unit">Unit</Label>
                           <Select
                             value={ingredient.Unit}
                             onValueChange={(value) =>
                               handleIngredientChange(index, "Unit", value)
                             }
                           >
-                            <SelectTrigger>
+                            <SelectTrigger id="unit">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>

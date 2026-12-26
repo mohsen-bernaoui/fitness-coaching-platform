@@ -1,7 +1,8 @@
+import { useGetAllClients } from "@/Hooks/Service/Admin/useAdminClients"
 
 
 import type React from "react"
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -22,38 +23,20 @@ export const MealPlanAssignDialog: React.FC<MealPlanAssignDialogProps> = ({ plan
   const [selectedClientIds, setSelectedClientIds] = useState<string[]>(
     plan.AssignedTo?.map((client: any) => (typeof client === "string" ? client : client._id)) || [],
   )
-  const [clients, setClients] = useState<any[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const { data, isLoading } = useGetAllClients()
+  const clients: any[] = (data?.Clients ?? []).map((client: any) => {
+    const info = data?.ClientInformations?.find((entry: any) => entry.User === client.User)
+    return {
+      _id: client._id,
+      name: info ? `${info.FirstName} ${info.LastName}` : "Client",
+      fitnessLevel: info?.FitnessLevel ?? "",
+      trainer: client.Trainer ? "Assigned" : "Unassigned",
+      dietaryPreferences: client.DietaryPreferences ?? [],
+      restrictions: client.Restrictions ?? [],
+    }
+  })
 
   const updateMealPlan = useUpdateMealPlan()
-
-  // Simulate fetching clients
-  useEffect(() => {
-    // In a real app, you would fetch clients from your API
-    setTimeout(() => {
-      setClients([
-        {
-          _id: "c1",
-          name: "John Smith",
-          dietaryPreferences: ["Vegetarian", "Low Carb"],
-          restrictions: ["Gluten", "Dairy"],
-        },
-        {
-          _id: "c2",
-          name: "Jane Doe",
-          dietaryPreferences: ["High Protein"],
-          restrictions: [],
-        },
-        {
-          _id: "c3",
-          name: "Mike Johnson",
-          dietaryPreferences: ["Keto"],
-          restrictions: ["Nuts"],
-        },
-      ])
-      setIsLoading(false)
-    }, 1000)
-  }, [])
 
   const filteredClients = clients.filter(
     (client) =>
@@ -93,7 +76,7 @@ export const MealPlanAssignDialog: React.FC<MealPlanAssignDialogProps> = ({ plan
         <div className="space-y-4">
           <div className="relative">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
+            <Input aria-label="Search clients by name or dietary preferences"
               type="search"
               placeholder="Search clients by name or dietary preferences..."
               className="pl-8"

@@ -117,10 +117,6 @@ export const ClientForm: React.FC<ClientFormProps> = ({ clientId, initialData, o
           },
         },
       )
-    } else {
-      // In a real app, you would have a createClient mutation
-      console.log("Create client with data:", formData)
-      onSuccess()
     }
   }
 
@@ -188,15 +184,15 @@ export const ClientForm: React.FC<ClientFormProps> = ({ clientId, initialData, o
               </div>
 
               <div className="space-y-2">
-                <Label>Address</Label>
+                <Label htmlFor="address">Address</Label>
                 <div className="grid grid-cols-2 gap-4">
-                  <Input
+                  <Input id="address"
                     placeholder="Country"
                     value={formData.userInformation.Address.Country}
                     onChange={(e) => handleAddressChange("Country", e.target.value)}
                     required
                   />
-                  <Input
+                  <Input aria-label="State"
                     placeholder="State"
                     value={formData.userInformation.Address.State}
                     onChange={(e) => handleAddressChange("State", e.target.value)}
@@ -204,20 +200,20 @@ export const ClientForm: React.FC<ClientFormProps> = ({ clientId, initialData, o
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4 mt-2">
-                  <Input
+                  <Input aria-label="City"
                     placeholder="City"
                     value={formData.userInformation.Address.City}
                     onChange={(e) => handleAddressChange("City", e.target.value)}
                     required
                   />
-                  <Input
+                  <Input aria-label="Zip Code"
                     placeholder="Zip Code"
                     value={formData.userInformation.Address.ZipCode}
                     onChange={(e) => handleAddressChange("ZipCode", e.target.value)}
                     required
                   />
                 </div>
-                <Input
+                <Input aria-label="Street"
                   placeholder="Street"
                   className="mt-2"
                   value={formData.userInformation.Address.Street}
@@ -285,9 +281,9 @@ export const ClientForm: React.FC<ClientFormProps> = ({ clientId, initialData, o
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
-                <Label>Fitness Goals</Label>
+                <Label htmlFor="fitness-goals">Fitness Goals</Label>
                 <div className="flex items-center gap-2">
-                  <Input
+                  <Input id="fitness-goals"
                     placeholder="Add a fitness goal"
                     value={newGoal}
                     onChange={(e) => setNewGoal(e.target.value)}
@@ -307,9 +303,9 @@ export const ClientForm: React.FC<ClientFormProps> = ({ clientId, initialData, o
               </div>
 
               <div className="space-y-2">
-                <Label>Preferred Workout Types</Label>
+                <Label htmlFor="preferred-workout-types">Preferred Workout Types</Label>
                 <div className="flex items-center gap-2">
-                  <Input
+                  <Input id="preferred-workout-types"
                     placeholder="Add a workout type"
                     value={newWorkoutType}
                     onChange={(e) => setNewWorkoutType(e.target.value)}
@@ -335,9 +331,9 @@ export const ClientForm: React.FC<ClientFormProps> = ({ clientId, initialData, o
               </div>
 
               <div className="space-y-2">
-                <Label>Dietary Preferences</Label>
+                <Label htmlFor="dietary-preferences">Dietary Preferences</Label>
                 <div className="flex items-center gap-2">
-                  <Input
+                  <Input id="dietary-preferences"
                     placeholder="Add a dietary preference"
                     value={newDietaryPreference}
                     onChange={(e) => setNewDietaryPreference(e.target.value)}
@@ -363,9 +359,9 @@ export const ClientForm: React.FC<ClientFormProps> = ({ clientId, initialData, o
               </div>
 
               <div className="space-y-2">
-                <Label>Restrictions</Label>
+                <Label htmlFor="restrictions">Restrictions</Label>
                 <div className="flex items-center gap-2">
-                  <Input
+                  <Input id="restrictions"
                     placeholder="Add a restriction"
                     value={newRestriction}
                     onChange={(e) => setNewRestriction(e.target.value)}

@@ -64,20 +64,6 @@ export const MealPlanFilters: React.FC<MealPlanFiltersProps> = ({ filters, onFil
           </Select>
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="createdBy">Created By</Label>
-          <Select value={filters.createdBy} onValueChange={(value) => onFilterChange("createdBy", value)}>
-            <SelectTrigger id="createdBy">
-              <SelectValue placeholder="Any trainer" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="any">Any trainer</SelectItem>
-              {/* This would typically be populated from a list of trainers */}
-              <SelectItem value="John Doe">John Doe</SelectItem>
-              <SelectItem value="Jane Smith">Jane Smith</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
       </div>
 
       <div className="flex justify-end">

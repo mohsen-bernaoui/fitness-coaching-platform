@@ -72,7 +72,7 @@ export const ClientProgressTable: React.FC<ClientProgressTableProps> = ({
                   {client.latestWeight ? (
                     <>
                       <Badge variant="outline">{client.latestWeight} kg</Badge>
-                      <TrendingDown className="h-4 w-4 text-green-500" />
+                      <TrendingDown className="h-4 w-4 text-green-700" />
                     </>
                   ) : (
                     <span className="text-xs text-muted-foreground">
@@ -88,7 +88,7 @@ export const ClientProgressTable: React.FC<ClientProgressTableProps> = ({
                       <Badge variant="outline">
                         {client.latestBodyFat.toFixed(1)}%
                       </Badge>
-                      <TrendingDown className="h-4 w-4 text-green-500" />
+                      <TrendingDown className="h-4 w-4 text-green-700" />
                     </>
                   ) : (
                     <span className="text-xs text-muted-foreground">

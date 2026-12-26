@@ -2,7 +2,7 @@ import axios from "axios";
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/client/progress";
+const BASE_URL = "/api/client/progress";
 
 // Log Body Metrics Hook
 export const useLogBodyMetrics = () => {
@@ -10,7 +10,7 @@ export const useLogBodyMetrics = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (metrics) => {
+    async (metrics: any) => {
       const response = await axios.post(`${BASE_URL}/body-metrics`, metrics, {
         withCredentials: true,
       });
@@ -25,7 +25,7 @@ export const useLogBodyMetrics = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Log Failed",
           description: error.message,
@@ -42,7 +42,7 @@ export const useLogWorkoutProgress = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (progress) => {
+    async (progress: any) => {
       const response = await axios.post(`${BASE_URL}/workout`, progress, {
         withCredentials: true,
       });
@@ -57,7 +57,7 @@ export const useLogWorkoutProgress = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Log Failed",
           description: error.message,
@@ -74,7 +74,7 @@ export const useLogNutritionProgress = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (nutrition) => {
+    async (nutrition: any) => {
       const response = await axios.post(`${BASE_URL}/nutrition`, nutrition, {
         withCredentials: true,
       });
@@ -89,7 +89,7 @@ export const useLogNutritionProgress = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Log Failed",
           description: error.message,
@@ -113,7 +113,7 @@ export const useGetProgressData = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch progress data",
           description: error.message,

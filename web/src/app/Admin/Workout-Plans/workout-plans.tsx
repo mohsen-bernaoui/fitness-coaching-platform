@@ -59,9 +59,6 @@ export const WorkoutPlansPage: React.FC = () => {
     setPlanToDelete(plan);
   };
 
-  const handleAddWorkoutPlan = () => {
-    setIsCreating(true);
-  };
 
   const handleFormSuccess = () => {
     setIsEditing(false);
@@ -89,7 +86,7 @@ export const WorkoutPlansPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <WorkoutPlanListHeader onAddWorkoutPlan={handleAddWorkoutPlan} />
+      <WorkoutPlanListHeader />
 
       <WorkoutPlanList
         onViewDetails={handleViewDetails}

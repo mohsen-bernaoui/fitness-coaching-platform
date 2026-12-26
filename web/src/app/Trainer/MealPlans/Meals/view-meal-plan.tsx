@@ -239,7 +239,7 @@ function MealCard({ meal }) {
               alt={meal.Name}
               className="h-full w-full object-cover"
               onError={(e) => {
-                e.target.src = "/placeholder.svg?height=200&width=200";
+                e.currentTarget.style.display = "none";
               }}
             />
           </div>

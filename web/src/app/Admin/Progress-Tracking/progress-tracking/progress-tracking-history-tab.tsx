@@ -47,7 +47,7 @@ export const ProgressTrackingHistoryTab: React.FC<
   const clientTrackings = data?.ProgressTrackings?.filter(
     (tracking: any) => tracking.Client._id === clientId
   ).sort(
-    (a: any, b: any) => new Date(b.Date).getTime() - new Date(a.Date).getTime()
+    (a: any, b: any) => new Date(a.Date).getTime() - new Date(b.Date).getTime()
   );
 
   if (!clientTrackings || clientTrackings.length <= 1) {
@@ -89,12 +89,9 @@ export const ProgressTrackingHistoryTab: React.FC<
   const currentTracking = clientTrackings.find(
     (tracking: any) => tracking._id === currentTrackingId
   );
-  const previousTracking = clientTrackings.find(
-    (tracking: any) =>
-      tracking._id !== currentTrackingId &&
-      tracking.Weight &&
-      tracking.BodyFatPercentage
-  );
+  const previousTracking = clientTrackings
+    .slice(0, Math.max(clientTrackings.indexOf(currentTracking), 0))
+    .findLast((tracking: any) => tracking.Weight && tracking.BodyFatPercentage);
 
   const weightTrend = calculateTrend(
     currentTracking?.Weight || null,
@@ -107,70 +104,6 @@ export const ProgressTrackingHistoryTab: React.FC<
 
   return (
     <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <LineChart className="h-5 w-5 text-primary" />
-            Progress Trends
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="h-[300px] w-full">
-            <Chart
-              type="line"
-              data={{
-                labels: dates.reverse(),
-                datasets: [
-                  {
-                    label: "Weight (kg)",
-                    data: weights.reverse(),
-                    borderColor: "rgb(75, 192, 192)",
-                    backgroundColor: "rgba(75, 192, 192, 0.5)",
-                    yAxisID: "y",
-                    tension: 0.2,
-                  },
-                  {
-                    label: "Body Fat (%)",
-                    data: bodyFats.reverse(),
-                    borderColor: "rgb(255, 99, 132)",
-                    backgroundColor: "rgba(255, 99, 132, 0.5)",
-                    yAxisID: "y1",
-                    tension: 0.2,
-                  },
-                ],
-              }}
-              options={{
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                  y: {
-                    type: "linear",
-                    display: true,
-                    position: "left",
-                    title: {
-                      display: true,
-                      text: "Weight (kg)",
-                    },
-                  },
-                  y1: {
-                    type: "linear",
-                    display: true,
-                    position: "right",
-                    title: {
-                      display: true,
-                      text: "Body Fat (%)",
-                    },
-                    grid: {
-                      drawOnChartArea: false,
-                    },
-                  },
-                },
-              }}
-            />
-          </div>
-        </CardContent>
-      </Card>
-
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
@@ -183,7 +116,7 @@ export const ProgressTrackingHistoryTab: React.FC<
             <div className="h-[300px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
-                  data={dates.reverse().map((date, index) => ({
+                  data={dates.map((date, index) => ({
                     date,
                     weight: weights[index] || null,
                     bodyFat: bodyFats[index] || null,
@@ -256,8 +189,8 @@ export const ProgressTrackingHistoryTab: React.FC<
                   <div className="flex items-center gap-1 text-sm">
                     {bodyFatTrend < 0 ? (
                       <>
-                        <TrendingDown className="h-4 w-4 text-green-500" />
-                        <span className="text-green-500">
+                        <TrendingDown className="h-4 w-4 text-green-700" />
+                        <span className="text-green-700">
                           {Math.abs(bodyFatTrend).toFixed(1)}% decrease
                         </span>
                       </>

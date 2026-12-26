@@ -74,7 +74,8 @@ export default function RoleInfoStep({
         newErrors.certifications = "Please add at least one certification";
       }
 
-      if (!formData.roleInformation.ExperienceYears) {
+      // Zero is a valid answer: a new trainer.
+      if (formData.roleInformation.ExperienceYears == null) {
         newErrors.experienceYears = "Experience years is required";
       }
     }
@@ -175,7 +176,7 @@ export default function RoleInfoStep({
                   ) || null}
                 </div>
                 <div className="flex gap-2">
-                  <Input
+                  <Input aria-label="Add a fitness goal"
                     placeholder="Add a fitness goal"
                     value={newGoal}
                     onChange={(e) => setNewGoal(e.target.value)}
@@ -228,7 +229,7 @@ export default function RoleInfoStep({
                   ) || null}
                 </div>
                 <div className="flex gap-2">
-                  <Input
+                  <Input aria-label="Add a workout type"
                     placeholder="Add a workout type"
                     value={newWorkoutType}
                     onChange={(e) => setNewWorkoutType(e.target.value)}
@@ -293,7 +294,7 @@ export default function RoleInfoStep({
                   ) || null}
                 </div>
                 <div className="flex gap-2">
-                  <Input
+                  <Input aria-label="Add a dietary preference"
                     placeholder="Add a dietary preference"
                     value={newDietaryPreference}
                     onChange={(e) => setNewDietaryPreference(e.target.value)}
@@ -351,7 +352,7 @@ export default function RoleInfoStep({
                   ) || null}
                 </div>
                 <div className="flex gap-2">
-                  <Input
+                  <Input aria-label="Add a restriction"
                     placeholder="Add a restriction"
                     value={newRestriction}
                     onChange={(e) => setNewRestriction(e.target.value)}
@@ -444,7 +445,7 @@ export default function RoleInfoStep({
                   ) || null}
                 </div>
                 <div className="flex gap-2">
-                  <Input
+                  <Input aria-label="Add a certification"
                     placeholder="Add a certification"
                     value={newCertification}
                     onChange={(e) => setNewCertification(e.target.value)}
@@ -489,7 +490,7 @@ export default function RoleInfoStep({
                     updateRoleInfo("ExperienceYears", Number.parseInt(value))
                   }
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="experienceYears">
                     <SelectValue placeholder="Select years of experience" />
                   </SelectTrigger>
                   <SelectContent>
@@ -524,7 +525,7 @@ export default function RoleInfoStep({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <Instagram className="h-5 w-5 text-muted-foreground" />
-                    <Input
+                    <Input aria-label="Instagram username"
                       placeholder="Instagram username"
                       value={
                         formData.roleInformation.SocialMediaLinks?.instagram ||
@@ -540,7 +541,7 @@ export default function RoleInfoStep({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <Youtube className="h-5 w-5 text-muted-foreground" />
-                    <Input
+                    <Input aria-label="YouTube channel"
                       placeholder="YouTube channel"
                       value={
                         formData.roleInformation.SocialMediaLinks?.youtube || ""
@@ -555,7 +556,7 @@ export default function RoleInfoStep({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <Facebook className="h-5 w-5 text-muted-foreground" />
-                    <Input
+                    <Input aria-label="Facebook profile"
                       placeholder="Facebook profile"
                       value={
                         formData.roleInformation.SocialMediaLinks?.facebook ||

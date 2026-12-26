@@ -204,7 +204,7 @@ export const TrainerProfileTab: React.FC<TrainerProfileTabProps> = ({ trainer, t
                         {[...Array(5)].map((_, i) => (
                           <span
                             key={i}
-                            className={i < Math.round(trainer.Rating.average) ? "text-yellow-500" : "text-gray-300"}
+                            className={i < Math.round(trainer.Rating.average) ? "text-yellow-700" : "text-gray-300"}
                           >
                             ★
                           </span>

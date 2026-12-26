@@ -153,6 +153,7 @@ export function WorkoutPlansList({ limit }: WorkoutPlansListProps) {
                     <div className="flex items-center gap-2">
                       <Switch
                         checked={plan.IsActive}
+                        aria-label={`${plan.Title} is active`}
                         onCheckedChange={() => handleToggleStatus(plan._id)}
                       />
                       <span className="text-sm">

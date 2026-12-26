@@ -132,10 +132,6 @@ export const WorkoutPlanForm: React.FC<WorkoutPlanFormProps> = ({ planId, initia
           },
         },
       )
-    } else {
-      // In a real app, you would have a createWorkoutPlan mutation
-      console.log("Create workout plan with data:", dataToSubmit)
-      onSuccess()
     }
   }
 

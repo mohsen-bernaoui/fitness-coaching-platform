@@ -30,9 +30,9 @@ export default function AddClientsPage() {
   const clientsInfo = unassignedClientsResponse?.UserInformations ?? [];
 
   // Combine client data with their information
-  const combinedClients = clients.map((client: any, index: number) => ({
+  const combinedClients = clients.map((client: any) => ({
     ...client,
-    userInformation: clientsInfo[index] ?? {},
+    userInformation: clientsInfo.find((info: any) => info.User === client.User) ?? {},
   }));
 
   const handleSelectClient = (clientId: string) => {
@@ -47,7 +47,7 @@ export default function AddClientsPage() {
     if (selectedClients.length === 0) return;
 
     try {
-      await assignClientsMutation.mutateAsync({ clientIds: selectedClients });
+      await assignClientsMutation.mutateAsync(selectedClients);
       navigate("/Trainer/Clients");
     } catch (error) {
       console.error("Failed to assign clients:", error);
@@ -61,6 +61,7 @@ export default function AddClientsPage() {
           <Button
             variant="ghost"
             size="icon"
+            aria-label="Back to clients"
             onClick={() => navigate("/Trainer/Clients")}
           >
             <ArrowLeft className="h-5 w-5" />
@@ -110,6 +111,9 @@ export default function AddClientsPage() {
                     <Checkbox
                       checked={selectedClients.includes(client._id)}
                       onCheckedChange={() => handleSelectClient(client._id)}
+                      // The card toggles too; without this the two cancel out.
+                      onClick={(event) => event.stopPropagation()}
+                      aria-label={`Select ${client.userInformation?.FirstName ?? "client"}`}
                       className="h-5 w-5"
                     />
                     <Avatar>
@@ -138,18 +142,6 @@ export default function AddClientsPage() {
                     </span>
                     <span className="font-medium">
                       {client.userInformation?.FitnessLevel ?? "Not specified"}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Height:</span>
-                    <span className="font-medium">
-                      {client.userInformation?.Height ?? "N/A"} cm
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Weight:</span>
-                    <span className="font-medium">
-                      {client.userInformation?.Weight ?? "N/A"} kg
                     </span>
                   </div>
                 </div>

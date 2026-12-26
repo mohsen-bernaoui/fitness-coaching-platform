@@ -70,7 +70,7 @@ export function ViewWorkoutPlan() {
                       Public
                     </Badge>
                   )}
-                  <Badge variant={plan.IsActive ? "success" : "destructive"}>
+                  <Badge variant={plan.IsActive ? "default" : "destructive"}>
                     {plan.IsActive ? "Active" : "Inactive"}
                   </Badge>
                 </div>

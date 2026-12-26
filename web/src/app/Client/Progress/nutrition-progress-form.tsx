@@ -118,7 +118,7 @@ export default function NutritionProgressForm() {
               </SelectTrigger>
               <SelectContent>
                 {planDetails?.MealPlan?.Meals?.map((meal, index) => (
-                  <SelectItem key={index} value={index.toString()}>
+                  <SelectItem key={meal._id} value={meal._id}>
                     {meal.Name} ({meal.MealType})
                   </SelectItem>
                 ))}

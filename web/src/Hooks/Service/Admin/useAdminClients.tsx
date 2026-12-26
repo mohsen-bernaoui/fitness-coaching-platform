@@ -2,7 +2,7 @@ import axios from "axios";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/admin/clients";
+const BASE_URL = "/api/admin/clients";
 
 export const useGetAllClients = () => {
   const { toast } = useToast();
@@ -16,7 +16,7 @@ export const useGetAllClients = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch clients",
           description: error.message,
@@ -40,7 +40,7 @@ export const useGetClientById = (clientId) => {
     },
     {
       enabled: !!clientId,
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch client details",
           description: error.message,
@@ -56,18 +56,19 @@ export const useUpdateClient = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    ({ clientId, data }) =>
+    ({ clientId, data }: any) =>
       axios.put(`${BASE_URL}/${clientId}`, data, {
         withCredentials: true,
       }),
     {
       onSuccess: () => {
         queryClient.invalidateQueries("allClients");
+        queryClient.invalidateQueries("clientDetails");
         toast({
           title: "Client updated successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to update client",
           description: error.message,
@@ -83,18 +84,19 @@ export const useAssignTrainer = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    ({ clientId, trainerId }) =>
+    ({ clientId, trainerId }: any) =>
       axios.post(`${BASE_URL}/${clientId}/${trainerId}`, null, {
         withCredentials: true,
       }),
     {
       onSuccess: () => {
         queryClient.invalidateQueries("allClients");
+        queryClient.invalidateQueries("clientDetails");
         toast({
           title: "Trainer assigned successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to assign trainer",
           description: error.message,
@@ -110,18 +112,17 @@ export const useUnassignTrainer = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    (clientId) =>
-      axios.put(`${BASE_URL}/${clientId}`, {
-        withCredentials: true,
-      }),
+    (clientId: any) =>
+      axios.delete(`${BASE_URL}/${clientId}/trainer`),
     {
       onSuccess: () => {
         queryClient.invalidateQueries("allClients");
+        queryClient.invalidateQueries("clientDetails");
         toast({
           title: "Trainer unassigned successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to unassign trainer",
           description: error.message,
@@ -130,4 +131,21 @@ export const useUnassignTrainer = () => {
       },
     }
   );
+};
+
+/** Removes the account behind a client, with their plan assignments and progress. */
+export const useDeleteClient = () => {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  return useMutation((userId: string) => axios.delete(`/api/admin/users/${userId}`), {
+    onSuccess: () => {
+      queryClient.invalidateQueries("allClients");
+      queryClient.invalidateQueries("clientDetails");
+      toast({ title: "Client deleted" });
+    },
+    onError: (error: any) => {
+      toast({ title: "Could not delete the client", description: error.response?.data?.message, variant: "destructive" });
+    },
+  });
 };

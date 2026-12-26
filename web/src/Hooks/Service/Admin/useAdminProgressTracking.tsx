@@ -2,7 +2,7 @@ import axios from "axios";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/admin/progress";
+const BASE_URL = "/api/admin/progress";
 
 export const useGetAllProgressTrackings = () => {
   const { toast } = useToast();
@@ -16,7 +16,7 @@ export const useGetAllProgressTrackings = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch progress trackings",
           description: error.message,
@@ -43,7 +43,7 @@ export const useGetProgressTrackingById = (trackingId) => {
     },
     {
       enabled: !!trackingId,
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch progress tracking details",
           description: error.message,
@@ -59,7 +59,7 @@ export const useUpdateProgressTracking = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    ({ trackingId, data }) =>
+    ({ trackingId, data }: any) =>
       axios.put(`${BASE_URL}/progress-tracking/${trackingId}`, data, {
         withCredentials: true,
       }),
@@ -70,7 +70,7 @@ export const useUpdateProgressTracking = () => {
           title: "Progress tracking updated successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to update progress tracking",
           description: error.message,
@@ -86,7 +86,7 @@ export const useDeleteProgressTracking = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    (trackingId) =>
+    (trackingId: any) =>
       axios.delete(`${BASE_URL}/progress-tracking/${trackingId}`, {
         withCredentials: true,
       }),
@@ -97,7 +97,7 @@ export const useDeleteProgressTracking = () => {
           title: "Progress tracking deleted successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to delete progress tracking",
           description: error.message,

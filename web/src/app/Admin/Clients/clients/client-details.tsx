@@ -58,8 +58,8 @@ export const ClientDetails: React.FC<ClientDetailsProps> = ({ clientId }) => {
           <Badge variant={Client.Trainer ? "default" : "outline"}>
             {Client.Trainer ? "Has Trainer" : "No Trainer"}
           </Badge>
-          <Badge variant={Client.lastActive ? "default" : "secondary"}>
-            {Client.lastActive ? "Active" : "Inactive"}
+          <Badge variant={Client.Active ? "default" : "secondary"}>
+            {Client.Active ? "Active" : "Inactive"}
           </Badge>
         </div>
       </div>

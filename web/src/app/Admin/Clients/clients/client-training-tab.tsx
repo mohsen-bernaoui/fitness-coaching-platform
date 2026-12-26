@@ -17,6 +17,7 @@ import {
   useUnassignTrainer,
   useGetClientById,
 } from "@/Hooks/Service/Admin/useAdminClients";
+import { useGetAllTrainers } from "@/Hooks/Service/Admin/useAdminTrainers";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 
@@ -27,19 +28,18 @@ interface ClientTrainingTabProps {
 export const ClientTrainingTab: React.FC<ClientTrainingTabProps> = ({
   clientId,
 }) => {
-  const [isAssigningTrainer, setIsAssigningTrainer] = useState(false);
+  const { data: trainerData } = useGetAllTrainers();
+  const trainerName = (trainer: any) => {
+    const info = trainerData?.TrainerInformations?.find((entry: any) => entry.User === trainer.User);
+    return info ? `${info.FirstName} ${info.LastName}` : trainer.Specialty;
+  };
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const assignTrainer = useAssignTrainer();
   const unassignTrainer = useUnassignTrainer();
   const { data: clientData, isLoading } = useGetClientById(clientId);
 
   const handleAssignTrainer = (selectedTrainerId: string) => {
-    assignTrainer.mutate(
-      { clientId, trainerId: selectedTrainerId },
-      {
-        onSuccess: () => setIsAssigningTrainer(false),
-      }
-    );
+    assignTrainer.mutate({ clientId, trainerId: selectedTrainerId });
   };
 
   const handleUnassignTrainer = () => {
@@ -78,9 +78,22 @@ export const ClientTrainingTab: React.FC<ClientTrainingTabProps> = ({
                 Unassign Trainer
               </Button>
             ) : (
-              <Button size="sm" onClick={() => setIsAssigningTrainer(true)}>
-                Assign Trainer
-              </Button>
+              <select
+                aria-label="Assign a trainer"
+                className="h-9 rounded-md border bg-background px-3 text-sm"
+                value=""
+                disabled={assignTrainer.isLoading}
+                onChange={(event) => handleAssignTrainer(event.target.value)}
+              >
+                <option value="" disabled>
+                  Assign a trainer
+                </option>
+                {trainerData?.Trainers?.map((trainer: any) => (
+                  <option key={trainer._id} value={trainer._id}>
+                    {trainerName(trainer)}
+                  </option>
+                ))}
+              </select>
             )}
           </CardHeader>
           <CardContent className="p-4">
@@ -199,9 +212,6 @@ export const ClientTrainingTab: React.FC<ClientTrainingTabProps> = ({
                           </span>
                         </div>
                       </div>
-                      <Button variant="outline" size="sm">
-                        View
-                      </Button>
                     </div>
                     {plan.Exercises?.length > 0 && (
                       <div className="mt-3">
@@ -265,9 +275,6 @@ export const ClientTrainingTab: React.FC<ClientTrainingTabProps> = ({
                           </span>
                         </div>
                       </div>
-                      <Button variant="outline" size="sm">
-                        View
-                      </Button>
                     </div>
                     {plan.Meals?.length > 0 && (
                       <div className="mt-3">
@@ -347,13 +354,6 @@ export const ClientTrainingTab: React.FC<ClientTrainingTabProps> = ({
                     </tbody>
                   </table>
                 </div>
-                {clientData.ProgressTrackings.length > 5 && (
-                  <div className="mt-4 text-center">
-                    <Button variant="ghost" size="sm">
-                      View All ({clientData.ProgressTrackings.length} records)
-                    </Button>
-                  </div>
-                )}
               </CardContent>
             )}
         </Card>

@@ -53,21 +53,23 @@ export default function ProgressData({
   }
 
   // Prepare data for charts
-  const weightData = progressData
+  // Entries arrive newest first; charts read left to right.
+  const oldestFirst = [...progressData].reverse();
+  const weightData = oldestFirst
     .map((entry) => ({
       date: new Date(entry.Date).toLocaleDateString(),
       weight: entry.Weight,
     }))
     .filter((entry) => entry.weight);
 
-  const bodyFatData = progressData
+  const bodyFatData = oldestFirst
     .map((entry) => ({
       date: new Date(entry.Date).toLocaleDateString(),
       bodyFat: entry.BodyFatPercentage,
     }))
     .filter((entry) => entry.bodyFat);
 
-  const workoutData = progressData.flatMap(
+  const workoutData = oldestFirst.flatMap(
     (entry) =>
       entry.WorkoutProgress?.map((workout) => ({
         date: new Date(
@@ -77,7 +79,7 @@ export default function ProgressData({
       })) || []
   );
 
-  const nutritionData = progressData.flatMap(
+  const nutritionData = oldestFirst.flatMap(
     (entry) =>
       entry.NutritionProgress?.map((nutrition) => ({
         date: new Date(nutrition.DateLogged || entry.Date).toLocaleDateString(),
@@ -111,7 +113,7 @@ export default function ProgressData({
                     <LineChart data={weightData}>
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="date" />
-                      <YAxis />
+                      <YAxis domain={["dataMin - 2", "dataMax + 2"]} />
                       <Tooltip />
                       <Line type="monotone" dataKey="weight" stroke="#8884d8" />
                     </LineChart>

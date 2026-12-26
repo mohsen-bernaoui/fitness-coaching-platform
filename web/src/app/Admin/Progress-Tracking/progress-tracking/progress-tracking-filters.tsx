@@ -83,7 +83,7 @@ export const ProgressTrackingFilters: React.FC<ProgressTrackingFiltersProps> = (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-1 items-center gap-2">
         <div className="relative flex-1">
-          <Input
+          <Input aria-label="Search by client name"
             placeholder="Search by client name..."
             value={filters.clientName}
             onChange={(e) =>

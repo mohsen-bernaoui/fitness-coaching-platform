@@ -2,7 +2,7 @@ import axios from "axios";
 import { useQuery } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/admin/analytics";
+const BASE_URL = "/api/admin/analytics";
 
 export const useGetPlatformStats = () => {
   const { toast } = useToast();
@@ -16,7 +16,7 @@ export const useGetPlatformStats = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch platform stats",
           description: error.message,
@@ -39,7 +39,7 @@ export const useGetUserGrowth = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch user growth data",
           description: error.message,
@@ -62,7 +62,7 @@ export const useGetTrainerPerformance = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch trainer performance",
           description: error.message,
@@ -85,7 +85,7 @@ export const useGetClientProgressMetrics = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch client progress metrics",
           description: error.message,

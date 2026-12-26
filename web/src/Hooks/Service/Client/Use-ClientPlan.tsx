@@ -2,7 +2,7 @@ import axios from "axios";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/client/plans";
+const BASE_URL = "/api/client/plans";
 
 // Get Workout Plans Hook
 export const useGetWorkoutPlans = () => {
@@ -17,7 +17,7 @@ export const useGetWorkoutPlans = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch workout plans",
           description: error.message,
@@ -42,7 +42,7 @@ export const useGetWorkoutPlanDetails = (planId) => {
     },
     {
       enabled: !!planId,
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch workout plan details",
           description: error.message,
@@ -66,7 +66,7 @@ export const useGetMealPlans = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch meal plans",
           description: error.message,
@@ -91,7 +91,7 @@ export const useGetMealPlanDetails = (planId) => {
     },
     {
       enabled: !!planId,
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch meal plan details",
           description: error.message,

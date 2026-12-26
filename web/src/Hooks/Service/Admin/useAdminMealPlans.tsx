@@ -2,7 +2,7 @@ import axios from "axios";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/admin/meal-plans";
+const BASE_URL = "/api/admin/meal-plans";
 
 export const useGetAllMealPlans = () => {
   const { toast } = useToast();
@@ -16,7 +16,7 @@ export const useGetAllMealPlans = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch meal plans",
           description: error.message,
@@ -40,7 +40,7 @@ export const useGetMealPlanById = (planId) => {
     },
     {
       enabled: !!planId,
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch meal plan details",
           description: error.message,
@@ -56,7 +56,7 @@ export const useUpdateMealPlan = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    ({ planId, data }) =>
+    ({ planId, data }: any) =>
       axios.put(`${BASE_URL}/${planId}`, data, {
         withCredentials: true,
       }),
@@ -67,7 +67,7 @@ export const useUpdateMealPlan = () => {
           title: "Meal plan updated successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to update meal plan",
           description: error.message,
@@ -83,7 +83,7 @@ export const useDeleteMealPlan = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    (planId) =>
+    (planId: any) =>
       axios.delete(`${BASE_URL}/${planId}`, {
         withCredentials: true,
       }),
@@ -94,7 +94,7 @@ export const useDeleteMealPlan = () => {
           title: "Meal plan deleted successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to delete meal plan",
           description: error.message,

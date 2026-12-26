@@ -283,12 +283,7 @@ export const ProgressTrackingList: React.FC<ProgressTrackingListProps> = ({
                             {tracking.NutritionProgress.length > 1 ? "s" : ""}
                           </Badge>
                         )}
-                      {tracking.BodyMeasurements &&
-                        (tracking.BodyMeasurements.Chest ||
-                          tracking.BodyMeasurements.Waist ||
-                          tracking.BodyMeasurements.Hips ||
-                          tracking.BodyMeasurements.Arms ||
-                          tracking.BodyMeasurements.Thighs) && (
+                      {Object.values(tracking.BodyMeasurements ?? {}).some(Boolean) && (
                           <Badge variant="secondary" className="w-fit">
                             Body measurements
                           </Badge>

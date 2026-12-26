@@ -1,5 +1,4 @@
-import { Header } from "./Header/header";
-import Footer from "./Footer/page";
+import Header from "./Header/header";
 import { Outlet } from "react-router-dom";
 
 const PublicRoutes = () => {
@@ -7,7 +6,6 @@ const PublicRoutes = () => {
     <div>
       <Header />
       <Outlet />
-      <Footer />
     </div>
   );
 };

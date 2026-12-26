@@ -64,9 +64,9 @@ export const WorkoutPlanDetails: React.FC<WorkoutPlanDetailsProps> = ({ planId }
                 variant="outline"
                 className={`capitalize ${
                   plan.Difficulty === "beginner"
-                    ? "border-green-500 text-green-600"
+                    ? "border-green-500 text-green-700"
                     : plan.Difficulty === "intermediate"
-                      ? "border-yellow-500 text-yellow-600"
+                      ? "border-yellow-500 text-yellow-700"
                       : plan.Difficulty === "advanced"
                         ? "border-red-500 text-red-600"
                         : ""

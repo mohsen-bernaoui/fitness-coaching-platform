@@ -2,7 +2,7 @@ import axios from "axios";
 import { useQuery, useMutation, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/admin/workout-plans";
+const BASE_URL = "/api/admin/workout-plans";
 
 export const useGetAllWorkoutPlans = () => {
   const { toast } = useToast();
@@ -16,7 +16,7 @@ export const useGetAllWorkoutPlans = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch workout plans",
           description: error.message,
@@ -40,7 +40,7 @@ export const useGetWorkoutPlanById = (planId) => {
     },
     {
       enabled: !!planId,
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch workout plan details",
           description: error.message,
@@ -56,7 +56,7 @@ export const useUpdateWorkoutPlan = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    ({ planId, data }) =>
+    ({ planId, data }: any) =>
       axios.put(`${BASE_URL}/${planId}`, data, {
         withCredentials: true,
       }),
@@ -67,7 +67,7 @@ export const useUpdateWorkoutPlan = () => {
           title: "Workout plan updated successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to update workout plan",
           description: error.message,
@@ -83,7 +83,7 @@ export const useDeleteWorkoutPlan = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    (planId) =>
+    (planId: any) =>
       axios.delete(`${BASE_URL}/${planId}`, {
         withCredentials: true,
       }),
@@ -94,7 +94,7 @@ export const useDeleteWorkoutPlan = () => {
           title: "Workout plan deleted successfully",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to delete workout plan",
           description: error.message,

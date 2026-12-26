@@ -1,18 +1,14 @@
-import { Outlet } from "react-router-dom";
-import { DashboardSidebar } from "./Layout/dashboard-sidebar";
-import { DashboardHeader } from "./Layout/dashboard-header";
-import Footer from "./Footer/page";
-export default function DashboardLayout() {
-  return (
-    <div className="flex min-h-screen flex-col">
-      <DashboardHeader />
-      <div className="flex flex-1">
-        <DashboardSidebar />
-        <main className="flex-1 p-6 md:p-8">
-          <Outlet />
-        </main>
-      </div>
-      <Footer />
-    </div>
-  );
+import { Dumbbell, LineChart, UserCircle, Users, Utensils } from "lucide-react";
+import AppShell from "@/components/app-shell";
+
+const PAGES = [
+  { to: "/Trainer/Clients", label: "Clients", icon: Users },
+  { to: "/Trainer/Workout-Plans", label: "Workout Plans", icon: Dumbbell },
+  { to: "/Trainer/Meal-Plans", label: "Meal Plans", icon: Utensils },
+  { to: "/Trainer/Progress-Tracking", label: "Progress Tracking", icon: LineChart },
+  { to: "/Trainer/Profile", label: "Profile", icon: UserCircle },
+];
+
+export default function TrainerLayout() {
+  return <AppShell items={PAGES} role="Trainer" />;
 }

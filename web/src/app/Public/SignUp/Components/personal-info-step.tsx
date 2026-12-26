@@ -228,7 +228,7 @@ export default function PersonalInfoStep({
                   value={formData.userInformation.Height.toString()}
                   onValueChange={(value) => updateUserInfo("Height", Number.parseInt(value))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="height">
                     <SelectValue placeholder="Select height" />
                   </SelectTrigger>
                   <SelectContent>
@@ -247,7 +247,7 @@ export default function PersonalInfoStep({
                   value={formData.userInformation.Weight.toString()}
                   onValueChange={(value) => updateUserInfo("Weight", Number.parseInt(value))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="weight">
                     <SelectValue placeholder="Select weight" />
                   </SelectTrigger>
                   <SelectContent>

@@ -45,7 +45,7 @@ export default function WorkoutPlansSection() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold mb-4">Your Workout Plans</h2>
+      <h1 className="text-xl font-semibold mb-4">Your Workout Plans</h1>
 
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

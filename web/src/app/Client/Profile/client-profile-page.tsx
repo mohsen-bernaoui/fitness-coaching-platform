@@ -74,17 +74,10 @@ export default function ClientProfilePage() {
 
   return (
     <div className="space-y-6">
+      <h1 className="sr-only">Your profile</h1>
       {/* Profile Header Card */}
       <Card className="border-0 shadow-md overflow-hidden">
         <div className="h-32 bg-gradient-to-r from-blue-500 to-primary relative">
-          <Button
-            variant="secondary"
-            size="sm"
-            className="absolute right-4 top-4 gap-1"
-          >
-            <Camera className="h-4 w-4" />
-            <span>Change Cover</span>
-          </Button>
         </div>
         <CardContent className="pt-0 relative">
           <div className="flex flex-col md:flex-row items-start md:items-center gap-4 -mt-12">
@@ -98,14 +91,6 @@ export default function ClientProfilePage() {
                   {getInitials(userInfo?.FirstName, userInfo?.LastName)}
                 </AvatarFallback>
               </Avatar>
-              <Button
-                variant="secondary"
-                size="icon"
-                className="absolute bottom-0 right-0 h-8 w-8 rounded-full shadow-md"
-              >
-                <Camera className="h-4 w-4" />
-                <span className="sr-only">Change profile picture</span>
-              </Button>
             </div>
             <div className="pt-12 md:pt-0">
               <h2 className="text-2xl font-bold">

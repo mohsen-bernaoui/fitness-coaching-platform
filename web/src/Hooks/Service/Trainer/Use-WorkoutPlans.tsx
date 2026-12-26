@@ -2,7 +2,7 @@ import axios from "axios";
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/trainer/workout-plans";
+const BASE_URL = "/api/trainer/workout-plans";
 
 // Create workout plan hook
 export const useCreateWorkoutPlan = () => {
@@ -10,7 +10,7 @@ export const useCreateWorkoutPlan = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (data) => {
+    async (data: any) => {
       const response = await axios.post(`${BASE_URL}/workout-plans`, data, {
         withCredentials: true,
       });
@@ -24,7 +24,7 @@ export const useCreateWorkoutPlan = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to create workout plan",
           description: error.message,
@@ -41,7 +41,7 @@ export const useUpdateWorkoutPlan = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async ({ workoutPlanId, updateData }) => {
+    async ({ workoutPlanId, updateData }: any) => {
       const response = await axios.put(
         `${BASE_URL}/workout-plans/${workoutPlanId}`,
         updateData,
@@ -57,7 +57,7 @@ export const useUpdateWorkoutPlan = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to update workout plan",
           description: error.message,
@@ -81,7 +81,7 @@ export const useGetWorkoutPlans = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch workout plans",
           description: error.message,
@@ -98,7 +98,7 @@ export const useToggleWorkoutPlanStatus = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    async (workoutPlanId) => {
+    async (workoutPlanId: any) => {
       const response = await axios.patch(
         `${BASE_URL}/workout-plans/${workoutPlanId}/toggle`,
         {},
@@ -114,7 +114,7 @@ export const useToggleWorkoutPlanStatus = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to update status",
           description: error.message,
@@ -156,7 +156,7 @@ export const useManageClientWorkoutPlan = () => {
           variant: "default",
         });
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to update assignment",
           description: error.message,
@@ -182,7 +182,7 @@ export const useGetClientsWithWorkoutPlan = (workoutPlanId: string) => {
     },
     {
       enabled: !!workoutPlanId,
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch clients",
           description: error.message,
@@ -206,7 +206,7 @@ export const useGetAllClientsWorkoutPlans = () => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch client workout plans",
           description: error.message,

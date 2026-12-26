@@ -144,7 +144,7 @@ export const WorkoutPlanList: React.FC<WorkoutPlanListProps> = ({
         <div className="mb-4 flex flex-col gap-4 md:flex-row">
           <div className="relative flex-1">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
+            <Input aria-label="Search workout plans by title or description"
               type="search"
               placeholder="Search workout plans by title or description..."
               className="pl-8"
@@ -206,9 +206,9 @@ export const WorkoutPlanList: React.FC<WorkoutPlanListProps> = ({
                           variant="outline"
                           className={`capitalize ${
                             plan.Difficulty === "beginner"
-                              ? "border-green-500 text-green-600"
+                              ? "border-green-500 text-green-700"
                               : plan.Difficulty === "intermediate"
-                                ? "border-yellow-500 text-yellow-600"
+                                ? "border-yellow-500 text-yellow-700"
                                 : plan.Difficulty === "advanced"
                                   ? "border-red-500 text-red-600"
                                   : ""

@@ -199,10 +199,6 @@ export const MealPlanForm: React.FC<MealPlanFormProps> = ({ planId, initialData,
           },
         },
       )
-    } else {
-      // In a real app, you would have a createMealPlan mutation
-      console.log("Create meal plan with data:", dataToSubmit)
-      onSuccess()
     }
   }
 
@@ -480,12 +476,12 @@ export const MealPlanForm: React.FC<MealPlanFormProps> = ({ planId, initialData,
                   <Label>Ingredients</Label>
                   <div className="flex flex-col gap-2">
                     <div className="flex gap-2">
-                      <Input
+                      <Input aria-label="Ingredient name"
                         placeholder="Ingredient name"
                         value={newIngredient.Name}
                         onChange={(e) => handleIngredientChange("Name", e.target.value)}
                       />
-                      <Input
+                      <Input aria-label="Amount"
                         type="number"
                         min="0"
                         placeholder="Amount"
@@ -526,9 +522,9 @@ export const MealPlanForm: React.FC<MealPlanFormProps> = ({ planId, initialData,
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Instructions</Label>
+                  <Label htmlFor="instructions">Instructions</Label>
                   <div className="flex items-center gap-2">
-                    <Input
+                    <Input id="instructions"
                       placeholder="Add an instruction step"
                       value={newInstruction}
                       onChange={(e) => setNewInstruction(e.target.value)}

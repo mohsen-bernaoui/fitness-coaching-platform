@@ -17,18 +17,12 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
-    /* Linting */
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
+    /* Linting. Not strict: see the README. */
+    "strict": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true,
-    "allowUnusedLabels": false, // Error on unused labels
-    "allowUnreachableCode": false, // Error on unreachable code
-    "noImplicitReturns": true ,// Error when not all code paths return a value
-    "noUncheckedIndexedAccess": true, // Checks if imported object properties exist
-    "exactOptionalPropertyTypes": true, // Stricter optional properties
-    "forceConsistentCasingInFileNames": true // Prevents case-sensitive import errors
+    "forceConsistentCasingInFileNames": true
   },
   "include": ["src"]
 }

@@ -2,7 +2,7 @@ import axios from "axios";
 import { useQuery } from "react-query";
 import { useToast } from "@/Hooks/UI/use-toast";
 
-const BASE_URL = "http://localhost:3000/trainer/progress";
+const BASE_URL = "/api/trainer/progress";
 
 // Custom hook to get a client's progress
 export const useClientProgress = (clientId: string) => {
@@ -21,7 +21,7 @@ export const useClientProgress = (clientId: string) => {
     },
     {
       // Show a toast message if an error occurs
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch client progress",
           description: error.message,
@@ -49,7 +49,7 @@ export const useProgressAnalytics = (clientId: string) => {
       return response.data;
     },
     {
-      onError: (error) => {
+      onError: (error: any) => {
         toast({
           title: "Failed to fetch progress analytics",
           description: error.message,

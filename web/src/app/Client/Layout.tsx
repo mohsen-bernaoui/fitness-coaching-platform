@@ -1,261 +1,70 @@
-import { Link, useNavigate } from "react-router-dom";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
-import WorkoutPlansSection from "./WorkoutPlans/workout-plans-section";
-import MealPlansSection from "./MealPlans/meal-plans-section";
-import ProgressTrackingSection from "./Progress/progress-tracking-section";
-import { useClientProfileQuery } from "@/Hooks/Service/Client/Use-Profile";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Dumbbell, LineChart, LogOut, User, Utensils } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  LogOut,
-  User,
-  ChevronRight,
-  Activity,
-  Dumbbell,
-  Utensils,
-  LineChartIcon as ChartLine,
-} from "lucide-react";
+import { useClientProfileQuery } from "@/Hooks/Service/Client/Use-Profile";
 import { useSignOut } from "@/Hooks/Service/Commen/Use-Auth";
 import { useToast } from "@/Hooks/UI/use-toast";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { useState, useEffect } from "react";
-import ClientProfilePage from "./Profile/client-profile-page";
 
-export default function ClientDashboard() {
-  const { data: profileData, isLoading } = useClientProfileQuery();
+const PAGES = [
+  { to: "/Client/Workout-Plans", label: "Workouts", icon: Dumbbell },
+  { to: "/Client/Meal-Plans", label: "Meals", icon: Utensils },
+  { to: "/Client/Progress", label: "Progress", icon: LineChart },
+  { to: "/Client/Profile", label: "Profile", icon: User },
+];
+
+export default function ClientLayout() {
+  const { data: profileData } = useClientProfileQuery();
   const { toast } = useToast();
   const navigate = useNavigate();
   const signOut = useSignOut();
-  const [activeTab, setActiveTab] = useState("profile");
-  const [userName, setUserName] = useState("");
-  const [greeting, setGreeting] = useState("");
-
-  // Set greeting based on time of day
-  useEffect(() => {
-    const hours = new Date().getHours();
-    let newGreeting = "";
-
-    if (hours < 12) {
-      newGreeting = "Good morning";
-    } else if (hours < 18) {
-      newGreeting = "Good afternoon";
-    } else {
-      newGreeting = "Good evening";
-    }
-
-    setGreeting(newGreeting);
-  }, []);
-
-  useEffect(() => {
-    if (profileData?.UserInformation) {
-      setUserName(`${profileData.UserInformation.FirstName}`);
-    }
-  }, [profileData]);
+  const firstName: string | undefined = profileData?.UserInformation?.FirstName;
 
   const handleLogout = async () => {
     try {
       await signOut.mutateAsync();
-      toast({
-        title: "Logged out successfully",
-        description: "See you next time!",
-      });
       navigate("/");
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to log out. Please try again.",
-        variant: "destructive",
-      });
+    } catch {
+      toast({ title: "Could not sign out", description: "Try again.", variant: "destructive" });
     }
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-white dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      {/* Enhanced Header with Avatar */}
-      <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-white/90 dark:bg-gray-900/90 backdrop-blur-md px-4 md:px-8 shadow-sm">
-        <div className="flex items-center gap-2">
-          <Link
-            to="/Client/Profile"
-            className="text-xl font-bold bg-gradient-to-r from-blue-600 to-primary bg-clip-text text-transparent flex items-center"
-          >
-            <Activity className="h-5 w-5 mr-2 text-primary" />
-            FitTrainer Pro
+    <div className="flex min-h-screen flex-col bg-muted/40">
+      <header className="sticky top-0 z-10 border-b bg-background">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
+          <Link to="/Client/Workout-Plans" className="flex items-center gap-2 font-bold">
+            <Dumbbell className="h-5 w-5" aria-hidden="true" />
+            FitConnect
           </Link>
+          <div className="flex items-center gap-2">
+            {firstName && <span className="text-sm text-muted-foreground">{firstName}</span>}
+            <Button variant="ghost" size="sm" onClick={handleLogout} className="gap-2">
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">Sign out</span>
+            </Button>
+          </div>
         </div>
-
-        <div className="flex items-center gap-3">
-          <Link to="/Client/Profile" className="flex items-center gap-3">
-            <Avatar className="h-8 w-8 border border-muted">
-              <AvatarImage src="/placeholder-avatar.jpg" alt={userName} />
-              <AvatarFallback className="bg-primary/10 text-primary">
-                {userName.charAt(0)}
-              </AvatarFallback>
-            </Avatar>
-            <div className="hidden md:block text-right">
-              <p className="text-sm font-medium">{userName}</p>
-              <p className="text-xs text-muted-foreground">Client</p>
-            </div>
-          </Link>
-          <Button
-            variant="ghost"
-            onClick={handleLogout}
-            className="gap-2 text-muted-foreground hover:text-destructive transition-colors"
-            size="sm"
-          >
-            <LogOut className="h-4 w-4" />
-            <span className="hidden sm:inline">Sign Out</span>
-          </Button>
-        </div>
+        <nav aria-label="Your pages" className="mx-auto flex max-w-5xl gap-1 px-2">
+          {PAGES.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) =>
+                `flex flex-1 items-center justify-center gap-2 border-b-2 px-1 py-3 text-sm font-medium sm:flex-none sm:px-3 ${
+                  isActive ? "border-primary" : "border-transparent text-muted-foreground hover:text-foreground"
+                }`
+              }
+            >
+              <Icon className="hidden h-4 w-4 sm:block" aria-hidden="true" />
+              {label}
+            </NavLink>
+          ))}
+        </nav>
       </header>
 
-      {isLoading ? (
-        <div className="flex items-center justify-center h-[50vh]">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-        </div>
-      ) : (
-        <main className="container mx-auto py-6 px-4 md:px-6 flex-1">
-          {/* Welcome Card */}
-          <Card className="mb-8 bg-gradient-to-r from-blue-500 to-primary text-white border-0 shadow-lg">
-            <CardContent className="pt-6 pb-6">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-                <div>
-                  <h2 className="text-2xl font-bold mb-1">
-                    {greeting}, {userName}!
-                  </h2>
-                  <p className="opacity-90">
-                    Ready to continue your fitness journey today?
-                  </p>
-                </div>
-                <div className="mt-4 md:mt-0">
-                  <Button
-                    variant="secondary"
-                    className="bg-white text-primary hover:bg-blue-50"
-                    onClick={() => setActiveTab("workout")}
-                  >
-                    Start Workout <ChevronRight className="h-4 w-4 ml-1" />
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <div className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-              Your Dashboard
-            </h1>
-            <p className="text-muted-foreground">
-              Track progress and manage your fitness plans
-            </p>
-          </div>
-
-          <Tabs
-            value={activeTab}
-            onValueChange={setActiveTab}
-            className="space-y-6"
-          >
-            <div className="bg-white dark:bg-gray-900 p-3 rounded-xl shadow-sm mb-6">
-              <TabsList className="grid grid-cols-4 w-full bg-gray-100 dark:bg-gray-800 p-1 rounded-lg">
-                <TabsTrigger
-                  value="workout"
-                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary dark:data-[state=active]:bg-gray-700 rounded-md py-2 transition-all"
-                >
-                  <Dumbbell className="h-4 w-4 mr-2 hidden sm:inline" />
-                  Workouts
-                </TabsTrigger>
-                <TabsTrigger
-                  value="meal"
-                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary dark:data-[state=active]:bg-gray-700 rounded-md py-2 transition-all"
-                >
-                  <Utensils className="h-4 w-4 mr-2 hidden sm:inline" />
-                  Nutrition
-                </TabsTrigger>
-                <TabsTrigger
-                  value="progress"
-                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary dark:data-[state=active]:bg-gray-700 rounded-md py-2 transition-all"
-                >
-                  <ChartLine className="h-4 w-4 mr-2 hidden sm:inline" />
-                  Progress
-                </TabsTrigger>
-                <TabsTrigger
-                  value="profile"
-                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary dark:data-[state=active]:bg-gray-700 rounded-md py-2 transition-all"
-                >
-                  <User className="h-4 w-4 mr-2 hidden sm:inline" />
-                  Profile
-                </TabsTrigger>
-              </TabsList>
-            </div>
-
-            <TabsContent value="workout" className="animate-fade-in space-y-4">
-              <Card className="border-0 shadow-md hover:shadow-lg transition-shadow bg-white dark:bg-gray-900">
-                <CardHeader className="pb-3 border-b">
-                  <CardTitle className="text-xl flex items-center">
-                    <Dumbbell className="h-5 w-5 mr-2 text-primary" />
-                    Workout Plans
-                  </CardTitle>
-                  <CardDescription>
-                    Your personalized training programs
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="pt-4">
-                  <WorkoutPlansSection />
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="meal" className="animate-fade-in space-y-4">
-              <Card className="border-0 shadow-md hover:shadow-lg transition-shadow bg-white dark:bg-gray-900">
-                <CardHeader className="pb-3 border-b">
-                  <CardTitle className="text-xl flex items-center">
-                    <Utensils className="h-5 w-5 mr-2 text-primary" />
-                    Meal Plans
-                  </CardTitle>
-                  <CardDescription>
-                    Your nutrition and diet recommendations
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="pt-4">
-                  <MealPlansSection />
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="progress" className="animate-fade-in space-y-4">
-              <Card className="border-0 shadow-md hover:shadow-lg transition-shadow bg-white dark:bg-gray-900">
-                <CardHeader className="pb-3 border-b">
-                  <CardTitle className="text-xl flex items-center">
-                    <ChartLine className="h-5 w-5 mr-2 text-primary" />
-                    Progress Tracking
-                  </CardTitle>
-                  <CardDescription>
-                    Monitor your fitness achievements
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="pt-4">
-                  <ProgressTrackingSection />
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="profile" className="animate-fade-in space-y-4">
-              <ClientProfilePage />
-            </TabsContent>
-          </Tabs>
-        </main>
-      )}
-
-      {/* Footer */}
-      <footer className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm py-4 px-6 border-t text-center text-sm text-muted-foreground">
-        <p>
-          &copy; {new Date().getFullYear()} FitTrainer Pro. All rights reserved.
-        </p>
-      </footer>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+        <Outlet />
+      </main>
     </div>
   );
 }
