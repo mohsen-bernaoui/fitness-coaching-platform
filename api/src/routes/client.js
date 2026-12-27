@@ -1,5 +1,6 @@
 const express = require("express");
-const { UserInformation, WorkoutPlan, MealPlan, ProgressTracking } = require("../models");
+const { UserInformation, WorkoutPlan, MealPlan, ProgressTracking, CheckIn } = require("../models");
+const { weekStart } = require("../week");
 const { fail, pick, id } = require("../http");
 const { PERSON } = require("../accounts");
 
@@ -88,7 +89,21 @@ profile.get("/profile", async (req, res) => {
   res.json({ success: true, Client: req.client, UserInformation: info });
 });
 
+const checkIns = express.Router();
+checkIns.get("/", async (req, res) => {
+  const found = await CheckIn.find({ Client: req.client._id }).sort({ Week: -1 }).limit(52);
+  res.json({ success: true, Week: weekStart(), CheckIns: found });
+});
+checkIns.put("/current", async (req, res) => {
+  const week = { Client: req.client._id, Week: weekStart() };
+  const checkIn = (await CheckIn.findOne(week)) ?? new CheckIn(week);
+  if (checkIn.FeedbackAt) fail(409, "Your coach already answered this week's check-in");
+  checkIn.set(pick(req.body, ["Weight", "SleepHours", "Energy", "Note"]));
+  res.json({ success: true, CheckIn: await checkIn.save() });
+});
+
 const router = express.Router();
+router.use("/check-ins", checkIns);
 router.use("/plans", plans);
 router.use("/progress", progress);
 router.use("/profile", profile);

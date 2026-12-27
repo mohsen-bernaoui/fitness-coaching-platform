@@ -1,5 +1,5 @@
 const express = require("express");
-const { User, UserInformation, Trainer, Client, WorkoutPlan, MealPlan, ProgressTracking } = require("../models");
+const { User, UserInformation, Trainer, Client, WorkoutPlan, MealPlan, ProgressTracking, CheckIn } = require("../models");
 const { fail, pick, id, idList } = require("../http");
 const { moveClient, TRAINER } = require("../accounts");
 const { analytics } = require("../progress");
@@ -216,7 +216,26 @@ profile.put("/social-media", (req, res) =>
   updateTrainer(req, res, { SocialMediaLinks: pick(req.body, ["instagram", "youtube", "facebook"]) }),
 );
 
+const checkIns = express.Router();
+// The latest check-ins of this trainer's clients, with their names.
+checkIns.get("/", async (req, res) => {
+  const found = await myClients(req);
+  const names = new Map((await informationFor(found)).map((i) => [String(i.User), `${i.FirstName} ${i.LastName}`]));
+  const byClient = new Map(found.map((c) => [String(c._id), names.get(String(c.User)) ?? "Client"]));
+  const latest = await CheckIn.find({ Client: { $in: found.map((c) => c._id) } }).sort({ Week: -1, createdAt: -1 }).limit(100);
+  res.json({ success: true, CheckIns: latest.map((c) => ({ ...c.toObject(), ClientName: byClient.get(String(c.Client)) })) });
+});
+checkIns.put("/:checkInId/feedback", async (req, res) => {
+  const checkIn = (await CheckIn.findById(id(req.params.checkInId))) ?? fail(404, "Check-in not found");
+  await myClient(req, String(checkIn.Client));
+  const text = typeof req.body?.Feedback === "string" ? req.body.Feedback.trim() : "";
+  if (!text) fail(400, "Write the feedback first");
+  checkIn.set({ Feedback: text, FeedbackAt: new Date() });
+  res.json({ success: true, CheckIn: await checkIn.save() });
+});
+
 const router = express.Router();
+router.use("/check-ins", checkIns);
 router.use("/clients", clients);
 router.use("/workout-plans", workouts);
 router.use("/meal-plans", meals);

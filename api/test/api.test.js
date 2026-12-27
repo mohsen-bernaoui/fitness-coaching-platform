@@ -175,3 +175,30 @@ test("admin screens get names with plans and progress", async () => {
   const progress = await request(people.admin, "GET", "/admin/progress/progress-tracking");
   assert.ok(progress.body.ProgressTrackings.every((entry) => entry.Client.name));
 });
+
+test("a client checks in once a week, and only their own coach can answer", async () => {
+  const mine = "/client/check-ins/current";
+  const youssef = await signIn("youssef@fitness.local"); // earlier tests disable Sami and release Lina
+  assert.equal((await request(youssef, "PUT", mine, { Energy: 6 })).status, 400);
+  assert.equal((await request(people.coach, "PUT", mine, { Energy: 3 })).status, 403);
+
+  const first = await request(youssef, "PUT", mine, { Energy: 3, SleepHours: 7, Note: "Knee felt fine" });
+  assert.equal(first.status, 200);
+  const again = await request(youssef, "PUT", mine, { Energy: 4, Feedback: "Perfect week, says me" });
+  assert.equal(again.body.CheckIn._id, first.body.CheckIn._id);
+  assert.equal(again.body.CheckIn.Energy, 4);
+  assert.equal(again.body.CheckIn.Note, "Knee felt fine");
+  assert.equal(again.body.CheckIn.Feedback, undefined);
+
+  const answer = `/trainer/check-ins/${first.body.CheckIn._id}/feedback`;
+  assert.equal((await request(people.otherCoach, "PUT", answer, { Feedback: "Hello" })).status, 403);
+  assert.equal((await request(youssef, "PUT", answer, { Feedback: "Hello" })).status, 403);
+  assert.equal((await request(people.coach, "PUT", answer, { Feedback: "  " })).status, 400);
+  assert.ok(!(await request(people.otherCoach, "GET", "/trainer/check-ins")).body.CheckIns.some((c) => c._id === first.body.CheckIn._id));
+
+  assert.equal((await request(people.coach, "PUT", answer, { Feedback: "Add one set to the squats" })).status, 200);
+  const listed = (await request(youssef, "GET", "/client/check-ins")).body.CheckIns;
+  assert.equal(listed.find((c) => c._id === first.body.CheckIn._id).Feedback, "Add one set to the squats");
+  // Once answered, the check-in is a record of what the coach replied to.
+  assert.equal((await request(youssef, "PUT", mine, { Energy: 1 })).status, 409);
+});

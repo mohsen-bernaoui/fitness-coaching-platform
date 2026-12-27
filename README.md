@@ -14,6 +14,16 @@ A coaching app for gyms and personal trainers. A trainer writes workout and meal
 | --- | --- |
 | ![Dashboard](docs/screenshots/admin-dashboard.png) | ![Progress](docs/screenshots/admin-progress.png) |
 
+## The weekly check-in
+
+Once a week a client says how it went: energy, weight, sleep and anything on their mind. Their coach sees who is
+waiting, answers, and the answer stays next to that week. One check-in per client and week; once the coach has
+answered, it can no longer be edited.
+
+| Client | Coach |
+| --- | --- |
+| ![A client filling the weekly check-in](docs/screenshots/client-checkin.png) | ![Check-ins waiting for the coach](docs/screenshots/trainer-checkins.png) |
+
 ## Run it
 
 You need Docker.
@@ -39,6 +49,7 @@ The demo data is made up and meant for your own machine. Set `SEED_DEMO=false` a
 The rules live in the API, and tests in [api/test](api/test/api.test.js) try to break them.
 
 - A trainer reads and changes only their own clients and the plans they wrote. The ownership condition is part of each database query.
+- Only a client's own coach can read or answer their check-ins.
 - A client reaches only the plans assigned to them. Who they are comes from the session, never from the request.
 - Two trainers claiming the same client at once: one succeeds, the other gets `409`.
 - The list of clients without a coach shows names and level, no phone number or body data.

@@ -1,6 +1,7 @@
 // Made-up people and plans for trying the app. Runs only when SEED_DEMO=true and the database is empty.
 const { createAccount, moveClient } = require("../src/accounts");
-const { User, Trainer, Client, WorkoutPlan, MealPlan, ProgressTracking } = require("../src/models");
+const { User, Trainer, Client, WorkoutPlan, MealPlan, ProgressTracking, CheckIn } = require("../src/models");
+const { weekStart } = require("../src/week");
 
 const PASSWORD = "Demo-pass-2026";
 
@@ -134,6 +135,19 @@ async function seed() {
   for (const [index, user] of users.entries()) {
     await User.collection.updateOne({ _id: user._id }, { $set: { createdAt: daysAgo(joined[index] ?? 0) } });
   }
+  // Weekly check-ins: answered ones, and two waiting for the coach.
+  const week = (ago) => weekStart(daysAgo(ago * 7));
+  const answered = (Client, ago, values, Feedback) => ({
+    Client: Client._id, Week: week(ago), ...values, Feedback, FeedbackAt: daysAgo(ago * 7 - 2),
+  });
+  await CheckIn.insertMany([
+    answered(sami, 2, { Energy: 3, Weight: 83.3, SleepHours: 6.5, Note: "Busy week, I missed one session." },
+      "Two good sessions beat three rushed ones. Block Friday evening now."),
+    answered(sami, 1, { Energy: 4, Weight: 82.6, SleepHours: 7, Note: "All three sessions done." },
+      "Great. Add 2.5 kg to the squat this week and keep the rest as it is."),
+    { Client: lina._id, Week: week(0), Energy: 2, SleepHours: 5.5, Note: "Legs still sore from the intervals." },
+    { Client: youssef._id, Week: week(1), Energy: 4, Weight: 89.1, SleepHours: 7.5, Note: "Felt strong." },
+  ]);
   console.log("Demo data created.");
 }
 

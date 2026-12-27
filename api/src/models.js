@@ -148,4 +148,21 @@ const ProgressTracking = model("ProgressTracking", {
   EnergyLevel: { type: Number, min: 1, max: 10 },
 });
 
-module.exports = { User, UserInformation, Admin, Trainer, Client, WorkoutPlan, MealPlan, ProgressTracking };
+// One per client and week. The client writes the first four fields, their coach the feedback.
+const checkIn = new Schema(
+  {
+    Client: ref("Client", { required: true }),
+    Week: { type: Date, required: true },
+    Weight: { type: Number, min: 20, max: 400 },
+    SleepHours: { type: Number, min: 0, max: 16 },
+    Energy: { type: Number, required: true, min: 1, max: 5 },
+    Note: { type: String, trim: true, maxlength: 1000 },
+    Feedback: { type: String, trim: true, maxlength: 1000 },
+    FeedbackAt: Date,
+  },
+  { timestamps: true },
+);
+checkIn.index({ Client: 1, Week: 1 }, { unique: true });
+const CheckIn = mongoose.model("CheckIn", checkIn);
+
+module.exports = { User, UserInformation, Admin, Trainer, Client, WorkoutPlan, MealPlan, ProgressTracking, CheckIn };

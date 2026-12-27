@@ -17,6 +17,7 @@ import { EditWorkoutPlan } from "../Trainer/WorkoutPlans/WorkoutPlans/edit-worko
 
 // Progress Tracking
 import ProgressTrackingPage from "../Trainer/ProgressTracking/page";
+import CheckInsPage from "../Trainer/CheckIns/check-ins-page";
 
 const TrainerRoutes = [
   // Clients
@@ -64,6 +65,8 @@ const TrainerRoutes = [
     path: "Workout-Plans/Edit/:planId",
     element: <EditWorkoutPlan />,
   },
+
+  { path: "Check-Ins", element: <CheckInsPage /> },
 
   // Profile
   {

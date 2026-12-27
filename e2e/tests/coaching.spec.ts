@@ -56,3 +56,29 @@ test('an administrator sees the platform', async ({ page }) => {
   await expect(page.getByRole('cell', { name: 'Amira Jebali' })).toBeVisible();
   await expectNoSeriousViolations(page);
 });
+
+test('a client checks in and the coach answers', async ({ page, browser }) => {
+  await demoSignIn(page, 'Client');
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/Client/Check-In');
+  await page.getByText('Good', { exact: true }).click();
+  await page.getByLabel('Sleep per night (hours)').fill('7.5');
+  await page.getByLabel('Anything your coach should know?').fill('Hit every session this week.');
+  await page.getByRole('button', { name: /check-in$/ }).click();
+  await expect(page.getByRole('button', { name: 'Update check-in' })).toBeVisible();
+  // Five pages in the bar still fit a phone.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await expectNoSeriousViolations(page);
+
+  const coach = await (await browser.newContext()).newPage();
+  await demoSignIn(coach, 'Trainer');
+  await coach.goto('/Trainer/Check-Ins');
+  await coach.getByLabel('Feedback for Sami Trabelsi').fill('Good work. Same weights next week.');
+  await coach.getByLabel('Feedback for Sami Trabelsi').locator('..').getByRole('button', { name: 'Send feedback' }).click();
+  await expect(coach.getByText('Good work. Same weights next week.')).toBeVisible();
+  await expectNoSeriousViolations(coach);
+
+  await page.reload();
+  await expect(page.getByText('Your coach has answered this week.')).toBeVisible();
+  await expect(page.getByText('Good work. Same weights next week.')).toBeVisible();
+});

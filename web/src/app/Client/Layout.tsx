@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { Dumbbell, LineChart, LogOut, User, Utensils } from "lucide-react";
+import { ClipboardCheck, Dumbbell, LineChart, LogOut, User, Utensils } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useClientProfileQuery } from "@/Hooks/Service/Client/Use-Profile";
 import { useSignOut } from "@/Hooks/Service/Commen/Use-Auth";
@@ -9,6 +9,7 @@ const PAGES = [
   { to: "/Client/Workout-Plans", label: "Workouts", icon: Dumbbell },
   { to: "/Client/Meal-Plans", label: "Meals", icon: Utensils },
   { to: "/Client/Progress", label: "Progress", icon: LineChart },
+  { to: "/Client/Check-In", label: "Check-in", icon: ClipboardCheck },
   { to: "/Client/Profile", label: "Profile", icon: User },
 ];
 
@@ -50,7 +51,7 @@ export default function ClientLayout() {
               key={to}
               to={to}
               className={({ isActive }) =>
-                `flex flex-1 items-center justify-center gap-2 border-b-2 px-1 py-3 text-sm font-medium sm:flex-none sm:px-3 ${
+                `flex flex-1 flex-col items-center justify-center gap-1 border-b-2 px-1 py-2 text-xs font-medium sm:flex-none sm:flex-row sm:gap-2 sm:px-3 sm:py-3 sm:text-sm ${
                   isActive ? "border-primary" : "border-transparent text-muted-foreground hover:text-foreground"
                 }`
               }
