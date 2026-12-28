@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { summary, useCheckIns, useSendFeedback, weekOf, type CheckIn } from "@/Hooks/Service/Use-CheckIns";
@@ -8,26 +9,40 @@ import { summary, useCheckIns, useSendFeedback, weekOf, type CheckIn } from "@/H
 function Answer({ checkIn }: { checkIn: CheckIn }) {
   const send = useSendFeedback();
   const [text, setText] = useState("");
+  const [missing, setMissing] = useState(false);
+  const field = `feedback-${checkIn._id}`;
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    if (!text.trim()) return setMissing(true);
     send.mutate({ id: checkIn._id, Feedback: text });
   };
 
   if (checkIn.Feedback) {
-    return <p className="rounded-md border-l-4 border-primary bg-muted p-3">{checkIn.Feedback}</p>;
+    return <p className="rounded-md bg-muted p-3">{checkIn.Feedback}</p>;
   }
   return (
-    <form onSubmit={submit} className="space-y-2">
+    <form onSubmit={submit} noValidate className="space-y-2">
+      <Label htmlFor={field}>Feedback for {checkIn.ClientName}</Label>
       <Textarea
-        aria-label={`Feedback for ${checkIn.ClientName}`}
+        id={field}
         placeholder="What should they keep, and what should they change?"
         required
+        aria-invalid={missing}
+        aria-describedby={missing ? `${field}-error` : undefined}
         maxLength={1000}
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => {
+          setText(e.target.value);
+          setMissing(false);
+        }}
       />
-      <Button type="submit" size="sm" disabled={send.isLoading || !text.trim()}>
+      {missing && (
+        <p id={`${field}-error`} role="alert" className="text-sm text-destructive">
+          Write your feedback before sending.
+        </p>
+      )}
+      <Button type="submit" size="sm" disabled={send.isLoading}>
         Send feedback
       </Button>
     </form>

@@ -1,3 +1,4 @@
+import { count } from "@/lib/utils";
 import {
   Card,
   CardContent,
@@ -91,7 +92,7 @@ export default function ProgressData({
   return (
     <div className="space-y-6">
       <Tabs defaultValue="weight" className="space-y-4">
-        <TabsList>
+        <TabsList className="h-auto flex-wrap justify-start">
           <TabsTrigger value="weight">Weight</TabsTrigger>
           <TabsTrigger value="bodyFat">Body Fat</TabsTrigger>
           <TabsTrigger value="workouts">Workouts</TabsTrigger>
@@ -113,9 +114,9 @@ export default function ProgressData({
                     <LineChart data={weightData}>
                       <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                       <XAxis dataKey="date" />
-                      <YAxis domain={["dataMin - 2", "dataMax + 2"]} />
+                      <YAxis domain={[(min: number) => Math.floor(min - 2), (max: number) => Math.ceil(max + 2)]} />
                       <Tooltip />
-                      <Line type="monotone" dataKey="weight" stroke="hsl(var(--chart-1))" strokeWidth={2.5} />
+                      <Line type="linear" dataKey="weight" stroke="hsl(var(--chart-1))" strokeWidth={2.5} />
                     </LineChart>
                   </ResponsiveContainer>
                 ) : (
@@ -148,7 +149,7 @@ export default function ProgressData({
                       <YAxis />
                       <Tooltip />
                       <Line
-                        type="monotone"
+                        type="linear"
                         dataKey="bodyFat"
                         stroke="hsl(var(--chart-2))" strokeWidth={2.5}
                       />
@@ -182,7 +183,7 @@ export default function ProgressData({
                       <YAxis />
                       <Tooltip />
                       <Line
-                        type="monotone"
+                        type="linear"
                         dataKey="workout"
                         stroke="hsl(var(--chart-3))" strokeWidth={2.5}
                       />
@@ -220,13 +221,13 @@ export default function ProgressData({
                       <Tooltip />
                       <Line
                         yAxisId="left"
-                        type="monotone"
+                        type="linear"
                         dataKey="calories"
                         stroke="#ff7300"
                       />
                       <Line
                         yAxisId="right"
-                        type="monotone"
+                        type="linear"
                         dataKey="water"
                         stroke="#0088fe"
                       />
@@ -246,7 +247,7 @@ export default function ProgressData({
       </Tabs>
 
       <div>
-        <h3 className="text-lg font-semibold mb-4">Recent Entries</h3>
+        <h2 className="text-lg font-semibold mb-4">Recent Entries</h2>
         <div className="space-y-4">
           {progressData.slice(0, 5).map((entry, index) => (
             <Card key={index}>
@@ -286,7 +287,7 @@ export default function ProgressData({
                     <div>
                       <p className="text-sm text-muted-foreground">Nutrition</p>
                       <p className="font-medium">
-                        {entry.NutritionProgress.length} meals
+                        {count(entry.NutritionProgress?.length ?? 0, "meal")}
                       </p>
                     </div>
                   )}

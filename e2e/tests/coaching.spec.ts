@@ -33,7 +33,7 @@ test('a trainer sees their own clients and nobody else’s', async ({ page }) =>
 test('a client logs only their weight', async ({ page }) => {
   await demoSignIn(page, 'Client');
   await page.goto('/Client/Progress');
-  await page.getByRole('tab', { name: 'Log Body Metrics' }).click();
+  await page.getByRole('button', { name: 'Log body metrics' }).click();
   await page.getByLabel('Weight (kg)').fill('80.2');
   const saved = page.waitForResponse((r) => r.url().includes('/progress/body-metrics'));
   await page.getByRole('button', { name: /save|log|record|submit/i }).last().click();

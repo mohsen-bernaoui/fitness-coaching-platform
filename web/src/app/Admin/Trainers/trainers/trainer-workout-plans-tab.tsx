@@ -1,3 +1,4 @@
+import { count } from "@/lib/utils";
 import type React from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -39,9 +40,9 @@ export const TrainerWorkoutPlansTab: React.FC<TrainerWorkoutPlansTabProps> = ({ 
                 <TableRow key={plan._id}>
                   <TableCell>
                     <div className="font-medium">{plan.Title}</div>
-                    <div className="text-xs text-muted-foreground line-clamp-1">
-                      {plan.Description || "No description"}
-                    </div>
+                    {plan.Description && (
+                      <div className="text-xs text-muted-foreground line-clamp-1">{plan.Description}</div>
+                    )}
                   </TableCell>
                   <TableCell>
                     <Badge variant="outline" className="capitalize">
@@ -57,7 +58,7 @@ export const TrainerWorkoutPlansTab: React.FC<TrainerWorkoutPlansTabProps> = ({ 
                   <TableCell>
                     <div className="flex items-center gap-1">
                       <Users className="h-3.5 w-3.5 text-muted-foreground" />
-                      <Badge variant="secondary">{plan.AssignedTo?.length || 0} clients</Badge>
+                      <Badge variant="secondary">{count(plan.AssignedTo?.length ?? 0, "client")}</Badge>
                     </div>
                   </TableCell>
                   <TableCell>

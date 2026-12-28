@@ -1,3 +1,4 @@
+import { count } from "@/lib/utils";
 import type React from "react";
 import {
   Card,
@@ -320,7 +321,7 @@ export const ProgressTrackingOverviewTab: React.FC<
                               `Workout Plan ${index + 1}`}
                           </span>
                           <Badge variant="outline">
-                            {workout.CompletedExercises?.length || 0} exercises
+                            {count(workout.CompletedExercises?.length ?? 0, "exercise")}
                           </Badge>
                         </div>
                       </li>
@@ -391,7 +392,7 @@ export const ProgressTrackingOverviewTab: React.FC<
                               `Meal Plan ${index + 1}`}
                           </span>
                           <Badge variant="outline">
-                            {nutrition.MealsConsumed?.length || 0} meals
+                            {count(nutrition.MealsConsumed?.length ?? 0, "meal")}
                           </Badge>
                         </div>
                         {nutrition.CaloriesConsumed && (

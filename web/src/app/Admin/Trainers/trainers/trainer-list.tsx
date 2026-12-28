@@ -186,7 +186,9 @@ export const TrainerList: React.FC<TrainerListProps> = ({ onViewDetails, onEditT
                   <TableHead>Experience</TableHead>
                   <TableHead>Clients</TableHead>
                   <TableHead>Rating</TableHead>
-                  <TableHead className="w-[80px]"></TableHead>
+                  <TableHead className="w-[80px]">
+                    <span className="sr-only">Actions</span>
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -232,8 +234,14 @@ export const TrainerList: React.FC<TrainerListProps> = ({ onViewDetails, onEditT
                       <TableCell>
                         <div className="flex items-center">
                           <Star className="mr-1 h-4 w-4 fill-yellow-400 text-yellow-400" />
-                          <span>{trainer.Rating?.average ? trainer.Rating.average.toFixed(1) : "N/A"}</span>
-                          <span className="ml-1 text-xs text-muted-foreground">({trainer.Rating?.count || 0})</span>
+                          {trainer.Rating?.average ? (
+                              <>
+                                <span>{trainer.Rating.average.toFixed(1)}</span>
+                                <span className="ml-1 text-xs text-muted-foreground">({trainer.Rating.count || 0})</span>
+                              </>
+                            ) : (
+                              <span className="text-muted-foreground">No ratings</span>
+                            )}
                         </div>
                       </TableCell>
                       <TableCell>

@@ -154,7 +154,7 @@ export const ProgressTrackingHistoryTab: React.FC<
                   <Legend />
                   <Line
                     yAxisId="left"
-                    type="monotone"
+                    type="linear"
                     dataKey="weight"
                     stroke="rgb(75, 192, 192)"
                     strokeWidth={2}
@@ -163,7 +163,7 @@ export const ProgressTrackingHistoryTab: React.FC<
                   />
                   <Line
                     yAxisId="right"
-                    type="monotone"
+                    type="linear"
                     dataKey="bodyFat"
                     stroke="rgb(255, 99, 132)"
                     strokeWidth={2}

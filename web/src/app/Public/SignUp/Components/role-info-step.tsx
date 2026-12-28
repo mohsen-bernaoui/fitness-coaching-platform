@@ -143,7 +143,7 @@ export default function RoleInfoStep({
         <CardContent className="p-0">
           <div className="space-y-6">
             <div className="space-y-2">
-              <h2 className="text-2xl font-bold">Client Information</h2>
+              <h1 className="text-2xl font-bold">Client Information</h1>
               <p className="text-muted-foreground">
                 Tell us about your fitness journey
               </p>
@@ -399,7 +399,7 @@ export default function RoleInfoStep({
         <CardContent className="p-0">
           <div className="space-y-6">
             <div className="space-y-2">
-              <h2 className="text-2xl font-bold">Trainer Information</h2>
+              <h1 className="text-2xl font-bold">Trainer Information</h1>
               <p className="text-muted-foreground">
                 Tell us about your expertise
               </p>

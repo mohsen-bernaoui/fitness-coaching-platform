@@ -1,3 +1,4 @@
+import { count } from "@/lib/utils";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -89,7 +90,7 @@ export function MealPlansList({ limit }: MealPlansListProps) {
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-medium">{plan.Title}</h3>
+                      <h2 className="font-medium">{plan.Title}</h2>
                       {plan.IsPublic && (
                         <Badge
                           variant="outline"
@@ -107,9 +108,9 @@ export function MealPlansList({ limit }: MealPlansListProps) {
                       <span>•</span>
                       <span>{plan.TotalCalories} calories</span>
                       <span>•</span>
-                      <span>{plan.Meals?.length ?? 0} meals</span>
+                      <span>{count(plan.Meals?.length ?? 0, "meal")}</span>
                       <span>•</span>
-                      <span>{plan.AssignedTo?.length ?? 0} clients</span>
+                      <span>{count(plan.AssignedTo?.length ?? 0, "client")}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 self-end md:self-auto">

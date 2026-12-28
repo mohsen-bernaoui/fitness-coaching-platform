@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useClientProfileQuery } from "@/Hooks/Service/Client/Use-Profile";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -76,23 +76,15 @@ export default function ClientProfilePage() {
     <div className="space-y-6">
       <h1 className="sr-only">Your profile</h1>
       {/* Profile Header Card */}
-      <Card className="border-0 shadow-md overflow-hidden">
-        <div className="h-32 bg-sidebar relative">
-        </div>
-        <CardContent className="pt-0 relative">
-          <div className="flex flex-col md:flex-row items-start md:items-center gap-4 -mt-12">
-            <div className="relative">
-              <Avatar className="h-24 w-24 border-4 border-white dark:border-gray-900 shadow-md">
-                <AvatarImage
-                  src="/placeholder-avatar.jpg"
-                  alt={userInfo?.FirstName || "User"}
-                />
+      <Card className="border-0 shadow-md">
+        <CardContent className="p-6">
+          <div className="flex flex-col items-start gap-4 md:flex-row md:items-center">
+              <Avatar className="h-20 w-20">
                 <AvatarFallback className="text-xl bg-primary/10 text-primary">
                   {getInitials(userInfo?.FirstName, userInfo?.LastName)}
                 </AvatarFallback>
               </Avatar>
-            </div>
-            <div className="pt-12 md:pt-0">
+            <div className="min-w-0">
               <h2 className="text-2xl font-bold">
                 {userInfo?.FirstName} {userInfo?.LastName}
               </h2>
@@ -106,7 +98,7 @@ export default function ClientProfilePage() {
                 </Badge>
               </div>
             </div>
-            <div className="ml-auto mt-4 md:mt-0">
+            <div className="md:ml-auto">
               <Button
                 variant="outline"
                 onClick={() => setEditMode(!editMode)}

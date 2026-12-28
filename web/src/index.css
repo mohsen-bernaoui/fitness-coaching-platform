@@ -17,10 +17,10 @@
     --muted-foreground: 165 9% 36%;
     --accent: 150 24% 92%;
     --accent-foreground: 165 40% 12%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 210 20% 98%;
     --border: 150 13% 87%;
-    --input: 150 13% 82%;
+    --input: 150 8% 52%;
     --ring: 163 76% 26%;
     --chart-1: 163 68% 30%;
     --chart-2: 24 82% 45%;
@@ -73,6 +73,11 @@
     --sidebar-ring: 217.2 91.2% 59.8%}
 }
 @layer base {
+  /* the browser default is 2.5:1 on white */
+  input::placeholder,
+  textarea::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
   * {
     @apply border-border;
   }

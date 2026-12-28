@@ -1,3 +1,4 @@
+import { count } from "@/lib/utils";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -117,7 +118,7 @@ export function WorkoutPlansList({ limit }: WorkoutPlansListProps) {
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-medium">{plan.Title}</h3>
+                      <h2 className="font-medium">{plan.Title}</h2>
                       <Badge
                         variant={
                           plan.Difficulty === "beginner"
@@ -144,13 +145,13 @@ export function WorkoutPlansList({ limit }: WorkoutPlansListProps) {
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <span>{plan.DurationWeeks} weeks</span>
                       <span>•</span>
-                      <span>{plan.Exercises?.length ?? 0} exercises</span>
+                      <span>{count(plan.Exercises?.length ?? 0, "exercise")}</span>
                       <span>•</span>
-                      <span>{plan.AssignedTo?.length ?? 0} clients</span>
+                      <span>{count(plan.AssignedTo?.length ?? 0, "client")}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 self-end md:self-auto">
-                    <div className="flex items-center gap-2">
+                    <label className="flex cursor-pointer items-center gap-2 py-1">
                       <Switch
                         checked={plan.IsActive}
                         aria-label={`${plan.Title} is active`}
@@ -159,7 +160,7 @@ export function WorkoutPlansList({ limit }: WorkoutPlansListProps) {
                       <span className="text-sm">
                         {plan.IsActive ? "Active" : "Inactive"}
                       </span>
-                    </div>
+                    </label>
                     <Button variant="outline" size="sm" asChild>
                       <Link to={`/Trainer/Workout-Plans/Edit/${plan._id}`}>
                         Edit

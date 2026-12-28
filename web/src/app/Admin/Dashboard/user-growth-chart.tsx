@@ -35,9 +35,9 @@ export const UserGrowthChart: React.FC<UserGrowthChartProps> = ({ data, isLoadin
         <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
           <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
           <XAxis dataKey="date" />
-          <YAxis />
+          <YAxis allowDecimals={false} />
           <Tooltip />
-          <Line type="monotone" dataKey="users" stroke="hsl(var(--chart-1))" strokeWidth={2.5} activeDot={{ r: 8 }} />
+          <Line type="linear" dataKey="users" stroke="hsl(var(--chart-1))" strokeWidth={2.5} activeDot={{ r: 8 }} />
         </LineChart>
       </ResponsiveContainer>
     </div>

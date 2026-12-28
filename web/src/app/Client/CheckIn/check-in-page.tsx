@@ -102,7 +102,7 @@ export default function CheckInPage() {
               <CardContent className="space-y-3 text-sm">
                 {checkIn.Note && <p>{checkIn.Note}</p>}
                 {checkIn.Feedback ? (
-                  <p className="rounded-md border-l-4 border-primary bg-muted p-3">{checkIn.Feedback}</p>
+                  <p className="rounded-md bg-muted p-3">{checkIn.Feedback}</p>
                 ) : (
                   <p className="text-muted-foreground">No answer yet.</p>
                 )}

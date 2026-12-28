@@ -31,7 +31,7 @@ const ROLES = [
 
 export default function LandingPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16 md:py-24">
+    <main className="mx-auto max-w-5xl px-4 py-16 md:py-24">
       <h1 className="max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">
         Coaching plans and progress, in one place
       </h1>
@@ -62,6 +62,6 @@ export default function LandingPage() {
           </section>
         ))}
       </div>
-    </div>
+    </main>
   );
 }

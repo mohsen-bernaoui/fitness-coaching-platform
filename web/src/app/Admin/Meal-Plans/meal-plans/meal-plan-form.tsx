@@ -337,9 +337,9 @@ export const MealPlanForm: React.FC<MealPlanFormProps> = ({ planId, initialData,
                               <span className="sr-only">Remove</span>
                             </Button>
                           </div>
-                          <div className="mt-2 text-sm text-muted-foreground line-clamp-1">
-                            {meal.Description || "No description"}
-                          </div>
+                          {meal.Description && (
+                            <div className="mt-2 text-sm text-muted-foreground line-clamp-1">{meal.Description}</div>
+                          )}
                           <div className="mt-2 flex flex-wrap gap-2">
                             <Badge variant="outline">{meal.Calories || 0} kcal</Badge>
                             <Badge variant="outline">P: {meal.Protein || 0}g</Badge>

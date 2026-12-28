@@ -63,7 +63,7 @@ export default function AccountStep({
       <CardContent className="p-0">
         <div className="space-y-6">
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold">Create your account</h2>
+            <h1 className="text-2xl font-bold">Create your account</h1>
             <p className="text-muted-foreground">
               Enter your email and create a password
             </p>

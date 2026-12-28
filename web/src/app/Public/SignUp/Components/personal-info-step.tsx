@@ -115,7 +115,7 @@ export default function PersonalInfoStep({
       <CardContent className="p-0">
         <div className="space-y-6">
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold">Personal Information</h2>
+            <h1 className="text-2xl font-bold">Personal Information</h1>
             <p className="text-muted-foreground">Tell us about yourself</p>
           </div>
 

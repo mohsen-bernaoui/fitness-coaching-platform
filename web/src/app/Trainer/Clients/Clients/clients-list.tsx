@@ -1,5 +1,6 @@
 
 
+import { count } from "@/lib/utils";
 import { useState } from "react";
 import {
   Card,
@@ -250,7 +251,7 @@ function MealPlanModal({ clientId, isOpen, onClose }: MealPlanModalProps) {
                       <span>•</span>
                       <span>{plan.TotalCalories} calories</span>
                       <span>•</span>
-                      <span>{plan.Meals?.length ?? 0} meals</span>
+                      <span>{count(plan.Meals?.length ?? 0, "meal")}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 self-end md:self-auto">

@@ -1,3 +1,4 @@
+import { count } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 
 
@@ -56,13 +57,13 @@ export default function WorkoutPlansSection() {
               <CardHeader className="flex flex-col gap-3 space-y-0 border-b bg-secondary/50 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex flex-col gap-1.5">
                   <CardTitle className="text-xl">{plan.Title}</CardTitle>
-                  <CardDescription className="max-w-prose">
-                    {plan.Description || "No description provided"}
-                  </CardDescription>
+                  {plan.Description && (
+                    <CardDescription className="max-w-prose">{plan.Description}</CardDescription>
+                  )}
                   <div className="flex flex-wrap gap-2 pt-1">
                     <Badge variant="outline" className="bg-card capitalize">{plan.Difficulty}</Badge>
                     <Badge variant="outline" className="bg-card">{plan.DurationWeeks} weeks</Badge>
-                    <Badge variant="outline" className="bg-card">{plan.Exercises?.length || 0} exercises</Badge>
+                    <Badge variant="outline" className="bg-card">{count(plan.Exercises?.length ?? 0, "exercise")}</Badge>
                   </div>
                 </div>
                 <Button variant="outline" className="bg-card" onClick={() => setSelectedPlanId(plan._id)}>

@@ -166,7 +166,9 @@ export const ClientList: React.FC<ClientListProps> = ({
                   <TableHead>Fitness Level</TableHead>
                   <TableHead>Trainer</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="w-[80px]"></TableHead>
+                  <TableHead className="w-[80px]">
+                    <span className="sr-only">Actions</span>
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

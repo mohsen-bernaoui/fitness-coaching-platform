@@ -79,7 +79,7 @@ export default function SignupPage() {
   const CurrentStepComponent: any = steps[currentStep].component;
 
   return (
-    <div className="flex  items-center justify-center p-4">
+    <main className="flex  items-center justify-center p-4">
       <div className="w-full max-w-3xl">
         <Card className="border-none shadow-lg">
           <CardContent className="p-6">
@@ -103,6 +103,6 @@ export default function SignupPage() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </main>
   );
 }

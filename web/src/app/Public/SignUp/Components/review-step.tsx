@@ -26,7 +26,7 @@ export default function ReviewStep({
       <CardContent className="p-0">
         <div className="space-y-6">
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold">Review Your Information</h2>
+            <h1 className="text-2xl font-bold">Review Your Information</h1>
             <p className="text-muted-foreground">
               Please review your information before submitting
             </p>

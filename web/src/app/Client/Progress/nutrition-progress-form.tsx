@@ -68,8 +68,12 @@ export default function NutritionProgressForm() {
     }));
   };
 
+  const [tried, setTried] = useState(false);
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!selectedPlanId || !selectedMealId) return setTried(true);
+    setTried(false);
 
     // Convert string values to numbers
     const formattedData = {
@@ -163,15 +167,16 @@ export default function NutritionProgressForm() {
             </div>
           </div>
         </CardContent>
-        <CardFooter>
+        <CardFooter className="flex-col items-stretch gap-2">
+          {tried && (!selectedPlanId || !selectedMealId) && (
+            <p role="alert" className="text-sm text-destructive">
+              Choose a meal plan and a meal first.
+            </p>
+          )}
           <Button
             type="submit"
             className="w-full"
-            disabled={
-              logNutritionProgress.isLoading ||
-              !selectedPlanId ||
-              !selectedMealId
-            }
+            disabled={logNutritionProgress.isLoading}
           >
             {logNutritionProgress.isLoading ? "Saving..." : "Log Nutrition"}
           </Button>

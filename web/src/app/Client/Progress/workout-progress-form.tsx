@@ -70,8 +70,12 @@ export default function WorkoutProgressForm() {
     }));
   };
 
+  const [tried, setTried] = useState(false);
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!selectedPlanId || !selectedExerciseId) return setTried(true);
+    setTried(false);
 
     // Convert string values to numbers
     const formattedData = {
@@ -176,15 +180,16 @@ export default function WorkoutProgressForm() {
             />
           </div>
         </CardContent>
-        <CardFooter>
+        <CardFooter className="flex-col items-stretch gap-2">
+          {tried && (!selectedPlanId || !selectedExerciseId) && (
+            <p role="alert" className="text-sm text-destructive">
+              Choose a workout plan and an exercise first.
+            </p>
+          )}
           <Button
             type="submit"
             className="w-full"
-            disabled={
-              logWorkoutProgress.isLoading ||
-              !selectedPlanId ||
-              !selectedExerciseId
-            }
+            disabled={logWorkoutProgress.isLoading}
           >
             {logWorkoutProgress.isLoading ? "Saving..." : "Log Workout"}
           </Button>

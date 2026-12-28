@@ -228,9 +228,9 @@ export const WorkoutPlanForm: React.FC<WorkoutPlanFormProps> = ({ planId, initia
                               <span className="sr-only">Remove</span>
                             </Button>
                           </div>
-                          <div className="mt-1 text-sm text-muted-foreground line-clamp-1">
-                            {exercise.Description || "No description"}
-                          </div>
+                          {exercise.Description && (
+                            <div className="mt-1 text-sm text-muted-foreground line-clamp-1">{exercise.Description}</div>
+                          )}
                           <div className="mt-2 flex flex-wrap gap-2">
                             {exercise.Sets && exercise.Reps && (
                               <Badge variant="outline">
