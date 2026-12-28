@@ -4,9 +4,7 @@ import { Link } from "react-router-dom";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +13,7 @@ import {
   useGetWorkoutPlans,
   useToggleWorkoutPlanStatus,
 } from "@/Hooks/Service/Trainer/Use-WorkoutPlans";
+import { Input } from "@/components/ui/input";
 
 // Define the WorkoutPlan type based on your schema
 interface WorkoutPlan {
@@ -42,11 +41,7 @@ interface WorkoutPlan {
   updatedAt: string;
 }
 
-interface WorkoutPlansListProps {
-  limit?: number;
-}
-
-export function WorkoutPlansList({ limit }: WorkoutPlansListProps) {
+export function WorkoutPlansList() {
   const { data: workoutPlansResponse, isLoading, error } = useGetWorkoutPlans();
   const togglePlanStatus = useToggleWorkoutPlanStatus();
   const [searchQuery, setSearchQuery] = useState("");
@@ -58,9 +53,6 @@ export function WorkoutPlansList({ limit }: WorkoutPlansListProps) {
   const filteredPlans = workoutPlans.filter((plan: WorkoutPlan) =>
     plan.Title.toLowerCase().includes(searchQuery.toLowerCase())
   );
-
-  // Limit the number of plans shown if limit is provided
-  const displayedPlans = limit ? filteredPlans.slice(0, limit) : filteredPlans;
 
   const handleToggleStatus = (planId: string) => {
     togglePlanStatus.mutate(planId);
@@ -81,37 +73,24 @@ export function WorkoutPlansList({ limit }: WorkoutPlansListProps) {
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle>Workout Plans</CardTitle>
-            <CardDescription>
-              {limit
-                ? "Your recent workout plans"
-                : "Manage your workout plans"}
-            </CardDescription>
-          </div>
-          {!limit && (
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search plans..."
-                className="w-full rounded-md border border-input px-3 py-2 text-sm"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-          )}
-        </div>
-      </CardHeader>
+          <Input
+            type="search"
+            aria-label="Search plans"
+            placeholder="Search plans..."
+            className="max-w-xs"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </CardHeader>
       <CardContent>
         <div className="space-y-4">
-          {displayedPlans.length === 0 ? (
+          {filteredPlans.length === 0 ? (
             <div className="text-center py-4 text-muted-foreground">
               No workout plans found
             </div>
           ) : (
             <div className="grid gap-4">
-              {displayedPlans.map((plan: WorkoutPlan) => (
+              {filteredPlans.map((plan: WorkoutPlan) => (
                 <div
                   key={plan._id}
                   className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-lg border p-4"
@@ -120,6 +99,7 @@ export function WorkoutPlansList({ limit }: WorkoutPlansListProps) {
                     <div className="flex items-center gap-2">
                       <h2 className="font-medium">{plan.Title}</h2>
                       <Badge
+                        className="capitalize"
                         variant={
                           plan.Difficulty === "beginner"
                             ? "outline"
@@ -174,13 +154,6 @@ export function WorkoutPlansList({ limit }: WorkoutPlansListProps) {
                   </div>
                 </div>
               ))}
-            </div>
-          )}
-          {limit && workoutPlans.length > limit && (
-            <div className="pt-2 text-center">
-              <Button variant="outline" asChild>
-                <Link to="/dashboard/workout-plans">View All Plans</Link>
-              </Button>
             </div>
           )}
         </div>

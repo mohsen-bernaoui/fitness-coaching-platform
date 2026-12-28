@@ -5,9 +5,7 @@ import { useState } from "react";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -22,12 +20,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Link } from "react-router-dom";
+import { Input } from "@/components/ui/input";
 
-interface ClientsListProps {
-  readonly limit?: number;
-}
-
-export function ClientsList({ limit }: ClientsListProps) {
+export function ClientsList() {
   const { data: clientsResponse, isLoading, error } = useGetClients();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
@@ -51,11 +46,6 @@ export function ClientsList({ limit }: ClientsListProps) {
       .toLowerCase()
       .includes(searchQuery.toLowerCase())
   );
-
-  // Limit the number of clients shown if limit is provided
-  const displayedClients = limit
-    ? filteredClients.slice(0, limit)
-    : filteredClients;
 
   // Find the selected client and their information
   const selectedClient = clients.find(
@@ -96,35 +86,23 @@ export function ClientsList({ limit }: ClientsListProps) {
     <>
       <Card>
         <CardHeader>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <CardTitle>Clients</CardTitle>
-              <CardDescription>
-                {limit ? "Your recent clients" : "Manage your clients"}
-              </CardDescription>
-            </div>
-            {!limit && (
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Search clients..."
-                  aria-label="Search clients"
-                  className="w-full rounded-md border border-input px-3 py-2 text-sm"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
-            )}
-          </div>
+          <Input
+            type="search"
+            aria-label="Search clients"
+            placeholder="Search clients..."
+            className="max-w-xs"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            {displayedClients.length === 0 ? (
+            {filteredClients.length === 0 ? (
               <div className="text-center py-4 text-muted-foreground">
                 No clients found
               </div>
             ) : (
-              displayedClients.map((client) => (
+              filteredClients.map((client) => (
                 <div
                   key={client._id}
                   className="flex flex-wrap items-center justify-between gap-2"

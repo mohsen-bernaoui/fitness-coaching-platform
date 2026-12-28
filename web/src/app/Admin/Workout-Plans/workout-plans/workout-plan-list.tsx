@@ -15,11 +15,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
-import { MoreHorizontal, Search, Filter, Calendar, Users, Dumbbell } from "lucide-react"
+import { MoreHorizontal, Search, Filter, Calendar, Users } from "lucide-react"
 import { WorkoutPlanFilters } from "./workout-plan-filters"
+import { StatusText } from "@/components/status-text";
 
 export interface WorkoutPlanData {
   _id: string
@@ -135,13 +136,7 @@ export const WorkoutPlanList: React.FC<WorkoutPlanListProps> = ({
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Dumbbell className="h-5 w-5" />
-          All Workout Plans
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
+      <CardContent className="pt-6">
         <div className="mb-4 flex flex-col gap-4 md:flex-row">
           <div className="relative flex-1">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -227,18 +222,16 @@ export const WorkoutPlanList: React.FC<WorkoutPlanListProps> = ({
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant="secondary">{plan.Exercises?.length || 0}</Badge>
+                        <span className="tabular-nums">{plan.Exercises?.length || 0}</span>
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1">
                           <Users className="h-3.5 w-3.5 text-muted-foreground" />
-                          <Badge variant="outline">{count(plan.AssignedTo?.length ?? 0, "client")}</Badge>
+                          <span>{count(plan.AssignedTo?.length ?? 0, "client")}</span>
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant={plan.IsActive ? "default" : "secondary"}>
-                          {plan.IsActive ? "Active" : "Inactive"}
-                        </Badge>
+                        <StatusText ok={plan.IsActive} yes="Active" no="Inactive" />
                       </TableCell>
                       <TableCell>
                         <DropdownMenu>

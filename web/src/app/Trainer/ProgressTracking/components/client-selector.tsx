@@ -15,7 +15,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { useGetClients } from "@/Hooks/Service/Trainer/Use-Client";
+import { useClientOptions } from "./use-client-options";
 
 interface ClientSelectorProps {
   onClientSelected: (clientId: string) => void;
@@ -27,22 +27,9 @@ export function ClientSelector({
   selectedClientId,
 }: ClientSelectorProps) {
   const [open, setOpen] = useState(false);
-  const { data, isLoading } = useGetClients();
+  const { clients, isLoading } = useClientOptions();
 
-  // Combine client data with user information
-  const combinedClients = (data?.Clients ?? []).map((client) => {
-    const userInfo = (data?.UserInformations ?? []).find(
-      (info) => info.User === client.User
-    );
-    return {
-      ...client,
-      name: userInfo
-        ? `${userInfo.FirstName} ${userInfo.LastName}`
-        : `Client ${client._id}`,
-    };
-  });
-
-  const selectedClient = combinedClients.find(
+  const selectedClient = clients.find(
     (client) => client._id === selectedClientId
   );
 
@@ -68,7 +55,7 @@ export function ClientSelector({
               {isLoading ? "Loading clients..." : "No client found."}
             </CommandEmpty>
             <CommandGroup>
-              {combinedClients.map((client) => (
+              {clients.map((client) => (
                 <CommandItem
                   key={client._id}
                   value={client._id}

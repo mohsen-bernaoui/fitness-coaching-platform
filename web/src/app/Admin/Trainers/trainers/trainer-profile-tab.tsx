@@ -3,6 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { CalendarDays, MapPin, Phone, Award, User, Briefcase, Link } from "lucide-react"
 
+import { socialLink } from "@/lib/utils"
+
 interface TrainerProfileTabProps {
   trainer: any
   trainerInfo: any
@@ -80,12 +82,12 @@ export const TrainerProfileTab: React.FC<TrainerProfileTabProps> = ({ trainer, t
                 <div>
                   <p className="text-sm font-medium">Instagram</p>
                   <a
-                    href={`https://instagram.com/${trainer.SocialMediaLinks.instagram}`}
+                    href={socialLink("instagram", trainer.SocialMediaLinks.instagram).url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-primary hover:underline"
                   >
-                    @{trainer.SocialMediaLinks.instagram}
+                    @{socialLink("instagram", trainer.SocialMediaLinks.instagram).handle}
                   </a>
                 </div>
               </div>
@@ -97,12 +99,12 @@ export const TrainerProfileTab: React.FC<TrainerProfileTabProps> = ({ trainer, t
                 <div>
                   <p className="text-sm font-medium">YouTube</p>
                   <a
-                    href={`https://youtube.com/${trainer.SocialMediaLinks.youtube}`}
+                    href={socialLink("youtube", trainer.SocialMediaLinks.youtube).url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-primary hover:underline"
                   >
-                    {trainer.SocialMediaLinks.youtube}
+                    {socialLink("youtube", trainer.SocialMediaLinks.youtube).handle}
                   </a>
                 </div>
               </div>
@@ -114,12 +116,12 @@ export const TrainerProfileTab: React.FC<TrainerProfileTabProps> = ({ trainer, t
                 <div>
                   <p className="text-sm font-medium">Facebook</p>
                   <a
-                    href={`https://facebook.com/${trainer.SocialMediaLinks.facebook}`}
+                    href={socialLink("facebook", trainer.SocialMediaLinks.facebook).url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-primary hover:underline"
                   >
-                    {trainer.SocialMediaLinks.facebook}
+                    {socialLink("facebook", trainer.SocialMediaLinks.facebook).handle}
                   </a>
                 </div>
               </div>

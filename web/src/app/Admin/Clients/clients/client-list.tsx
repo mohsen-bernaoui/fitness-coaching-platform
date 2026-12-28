@@ -14,11 +14,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { MoreHorizontal, Search, Filter } from "lucide-react"
 import { ClientFilters } from "./client-filters"
+import { StatusText } from "@/components/status-text";
 
 export interface ClientWithInfo {
   _id: string
@@ -123,10 +123,7 @@ export const ClientList: React.FC<ClientListProps> = ({
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>All Clients</CardTitle>
-      </CardHeader>
-      <CardContent>
+      <CardContent className="pt-6">
         <div className="mb-4 flex flex-col gap-4 md:flex-row">
           <div className="relative flex-1">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -190,17 +187,13 @@ export const ClientList: React.FC<ClientListProps> = ({
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline" className="capitalize">
-                          {client.info?.FitnessLevel || "Not set"}
-                        </Badge>
+                        <span className="capitalize">{client.info?.FitnessLevel || "Not set"}</span>
                       </TableCell>
                       <TableCell>
-                        {client.Trainer ? <Badge>Assigned</Badge> : <Badge variant="outline">Unassigned</Badge>}
+                        <StatusText ok={Boolean(client.Trainer)} yes="Assigned" no="Unassigned" />
                       </TableCell>
                       <TableCell>
-                        <Badge variant={client.Active ? "default" : "secondary"}>
-                          {client.Active ? "Active" : "Inactive"}
-                        </Badge>
+                        <StatusText ok={client.Active} yes="Active" no="Inactive" />
                       </TableCell>
                       <TableCell>
                         <DropdownMenu>

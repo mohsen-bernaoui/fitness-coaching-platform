@@ -14,8 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { MoreHorizontal, Search, Filter, Star, Users, Calendar } from "lucide-react"
 import { TrainerFilters } from "./trainer-filters"
@@ -143,10 +142,7 @@ export const TrainerList: React.FC<TrainerListProps> = ({ onViewDetails, onEditT
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>All Trainers</CardTitle>
-      </CardHeader>
-      <CardContent>
+      <CardContent className="pt-6">
         <div className="mb-4 flex flex-col gap-4 md:flex-row">
           <div className="relative flex-1">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -213,7 +209,7 @@ export const TrainerList: React.FC<TrainerListProps> = ({ onViewDetails, onEditT
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline">{trainer.Specialty || "General Fitness"}</Badge>
+                        {trainer.Specialty || "General Fitness"}
                       </TableCell>
                       <TableCell>
                         {trainer.ExperienceYears ? (
@@ -228,7 +224,7 @@ export const TrainerList: React.FC<TrainerListProps> = ({ onViewDetails, onEditT
                       <TableCell>
                         <div className="flex items-center gap-1">
                           <Users className="h-3.5 w-3.5 text-muted-foreground" />
-                          <Badge variant="secondary">{trainer.Clients?.length || 0}</Badge>
+                          <span className="tabular-nums">{trainer.Clients?.length || 0}</span>
                         </div>
                       </TableCell>
                       <TableCell>

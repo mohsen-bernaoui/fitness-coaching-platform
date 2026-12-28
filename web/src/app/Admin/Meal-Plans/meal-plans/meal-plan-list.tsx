@@ -15,11 +15,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { MoreHorizontal, Search, Filter, Utensils, Calendar, Users } from "lucide-react"
+import { MoreHorizontal, Search, Filter, Calendar, Users } from "lucide-react"
 import { MealPlanFilters } from "./meal-plan-filters"
+import { StatusText } from "@/components/status-text";
 
 export interface MealPlanData {
   _id: string
@@ -158,13 +158,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Utensils className="h-5 w-5" />
-          All Meal Plans
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
+      <CardContent className="pt-6">
         <div className="mb-4 flex flex-col gap-4 md:flex-row">
           <div className="relative flex-1">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -229,9 +223,7 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                       </TableCell>
                       <TableCell>
                         <div className="flex flex-col gap-1">
-                          <Badge variant="outline" className="inline-flex w-fit justify-center">
-                            {plan.TotalCalories ? `${plan.TotalCalories} kcal` : "Not specified"}
-                          </Badge>
+                          <span className="tabular-nums">{plan.TotalCalories ? `${plan.TotalCalories} kcal` : "Not specified"}</span>
                           {plan.Macros && (
                             <span className="text-xs text-muted-foreground">
                               P: {plan.Macros.Protein || 0}g • C: {plan.Macros.Carbs || 0}g • F: {plan.Macros.Fats || 0}
@@ -247,18 +239,16 @@ export const MealPlanList: React.FC<MealPlanListProps> = ({
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant="secondary">{getTotalMeals(plan.Meals)}</Badge>
+                        <span className="tabular-nums">{getTotalMeals(plan.Meals)}</span>
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1">
                           <Users className="h-3.5 w-3.5 text-muted-foreground" />
-                          <Badge variant="outline">{count(plan.AssignedTo?.length ?? 0, "client")}</Badge>
+                          <span>{count(plan.AssignedTo?.length ?? 0, "client")}</span>
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant={plan.IsActive ? "default" : "secondary"}>
-                          {plan.IsActive ? "Active" : "Inactive"}
-                        </Badge>
+                        <StatusText ok={plan.IsActive} yes="Active" no="Inactive" />
                       </TableCell>
                       <TableCell>
                         <DropdownMenu>

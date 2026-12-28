@@ -10,12 +10,29 @@ import {
   Youtube,
   Facebook,
   Pencil,
-  User as UserIcon,
-  Star, // Renamed to avoid conflict with User data
+  Star,
+  Mail,
 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetProfile } from "@/Hooks/Service/Trainer/Use-Profile";
 import { Link } from "react-router-dom";
+import type { ReactNode } from "react";
+import { socialLink } from "@/lib/utils";
+
+const SOCIALS = [
+  { key: "instagram", name: "Instagram", Icon: Instagram },
+  { key: "youtube", name: "YouTube", Icon: Youtube },
+  { key: "facebook", name: "Facebook", Icon: Facebook },
+] as const;
+
+function Detail({ label, children }: { readonly label: string; readonly children: ReactNode }) {
+  return (
+    <div className="space-y-1">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="font-medium">{children}</dd>
+    </div>
+  );
+}
 
 export default function TrainerProfileView() {
   // Correct hook usage - directly destructure the returned object
@@ -66,15 +83,12 @@ export default function TrainerProfileView() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold tracking-tight">Trainer Profile</h1>
-        <Link
-          to="/Trainer/Edit-Profile"
-          className="text-sm text-muted-foreground"
-        >
-          <Button className="gap-2">
+        <Button asChild className="gap-2">
+          <Link to="/Trainer/Edit-Profile">
             <Pencil className="h-4 w-4" />
             Update Profile
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
 
       <Card>
@@ -85,7 +99,7 @@ export default function TrainerProfileView() {
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-muted-foreground">
-                <UserIcon className="h-4 w-4" />
+                <Mail className="h-4 w-4" />
                 <span>Email</span>
               </div>
               <p className="font-medium">{User?.Email ?? "Not provided"}</p>
@@ -184,57 +198,26 @@ export default function TrainerProfileView() {
         <CardHeader>
           <CardTitle className="text-2xl">Social Media</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
-          {Trainer?.SocialMediaLinks &&
-            (Object.keys(Trainer.SocialMediaLinks).length > 0 ? (
-              <div className="grid gap-4 md:grid-cols-3">
-                {Trainer.SocialMediaLinks.instagram && (
-                  <div className="flex items-center gap-2">
-                    <Instagram className="h-5 w-5 text-pink-600" />
-                    <a
-                      href={Trainer.SocialMediaLinks.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm hover:underline"
-                    >
-                      Instagram
-                    </a>
-                  </div>
-                )}
-
-                {Trainer.SocialMediaLinks.youtube && (
-                  <div className="flex items-center gap-2">
-                    <Youtube className="h-5 w-5 text-red-600" />
-                    <a
-                      href={Trainer.SocialMediaLinks.youtube}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm hover:underline"
-                    >
-                      YouTube
-                    </a>
-                  </div>
-                )}
-
-                {Trainer.SocialMediaLinks.facebook && (
-                  <div className="flex items-center gap-2">
-                    <Facebook className="h-5 w-5 text-blue-600" />
-                    <a
-                      href={Trainer.SocialMediaLinks.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm hover:underline"
-                    >
-                      Facebook
-                    </a>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <p className="text-muted-foreground">
-                No social media links provided
-              </p>
-            ))}
+        <CardContent>
+          {SOCIALS.some(({ key }) => Trainer?.SocialMediaLinks?.[key]) ? (
+            <ul className="flex flex-wrap gap-x-8 gap-y-3">
+              {SOCIALS.filter(({ key }) => Trainer?.SocialMediaLinks?.[key]).map(({ key, name, Icon }) => (
+                <li key={key}>
+                  <a
+                    href={socialLink(key, Trainer.SocialMediaLinks[key]).url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm hover:underline"
+                  >
+                    <Icon className="h-4 w-4 text-muted-foreground" />
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-muted-foreground">No social media links yet. Add them with Update Profile.</p>
+          )}
         </CardContent>
       </Card>
 
@@ -242,111 +225,42 @@ export default function TrainerProfileView() {
         <CardHeader>
           <CardTitle className="text-2xl">Personal Information</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <UserIcon className="h-4 w-4" />
-                <span>Name</span>
-              </div>
-              <p className="font-medium">
-                {profileData?.UserInformation?.FirstName}{" "}
-                {profileData?.UserInformation?.LastName}
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <UserIcon className="h-4 w-4" />
-                <span>Phone</span>
-              </div>
-              <p className="font-medium">
-                {profileData?.UserInformation?.PhoneNumber ?? "Not provided"}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Calendar className="h-4 w-4" />
-                <span>Date of Birth</span>
-              </div>
-              <p className="font-medium">
-                {profileData?.UserInformation?.Dateofbirth
-                  ? new Date(
-                      profileData.UserInformation.Dateofbirth
-                    ).toLocaleDateString()
-                  : "Not provided"}
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <UserIcon className="h-4 w-4" />
-                <span>Gender</span>
-              </div>
-              <p className="font-medium">
-                {profileData?.UserInformation?.Gender ?? "Not specified"}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <UserIcon className="h-4 w-4" />
-              <span>Address</span>
-            </div>
-            {profileData?.UserInformation?.Address ? (
-              <div className="text-sm">
-                <p>{profileData.UserInformation.Address.Street}</p>
-                <p>
-                  {profileData.UserInformation.Address.City},{" "}
-                  {profileData.UserInformation.Address.State}{" "}
-                  {profileData.UserInformation.Address.ZipCode}
-                </p>
-                <p>{profileData.UserInformation.Address.Country}</p>
-              </div>
-            ) : (
-              <p className="text-muted-foreground">No address provided</p>
-            )}
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <UserIcon className="h-4 w-4" />
-                <span>Height</span>
-              </div>
-              <p className="font-medium">
-                {profileData?.UserInformation?.Height
-                  ? `${profileData.UserInformation.Height} cm`
-                  : "Not provided"}
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <UserIcon className="h-4 w-4" />
-                <span>Weight</span>
-              </div>
-              <p className="font-medium">
-                {profileData?.UserInformation?.Weight
-                  ? `${profileData.UserInformation.Weight} kg`
-                  : "Not provided"}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Medal className="h-4 w-4" />
-              <span>Fitness Level</span>
-            </div>
-            <p className="font-medium capitalize">
-              {profileData?.UserInformation?.FitnessLevel ?? "Not specified"}
-            </p>
-          </div>
+        <CardContent>
+          <dl className="grid gap-x-4 gap-y-6 md:grid-cols-2">
+            <Detail label="Name">
+              {profileData?.UserInformation?.FirstName} {profileData?.UserInformation?.LastName}
+            </Detail>
+            <Detail label="Phone">{profileData?.UserInformation?.PhoneNumber ?? "Not provided"}</Detail>
+            <Detail label="Date of Birth">
+              {profileData?.UserInformation?.Dateofbirth
+                ? new Date(profileData.UserInformation.Dateofbirth).toLocaleDateString()
+                : "Not provided"}
+            </Detail>
+            <Detail label="Gender">{profileData?.UserInformation?.Gender ?? "Not specified"}</Detail>
+            <Detail label="Height">
+              {profileData?.UserInformation?.Height ? `${profileData.UserInformation.Height} cm` : "Not provided"}
+            </Detail>
+            <Detail label="Weight">
+              {profileData?.UserInformation?.Weight ? `${profileData.UserInformation.Weight} kg` : "Not provided"}
+            </Detail>
+            <Detail label="Fitness Level">
+              <span className="capitalize">{profileData?.UserInformation?.FitnessLevel ?? "Not specified"}</span>
+            </Detail>
+            <Detail label="Address">
+              {profileData?.UserInformation?.Address ? (
+                <>
+                  <span className="block">{profileData.UserInformation.Address.Street}</span>
+                  <span className="block">
+                    {profileData.UserInformation.Address.City}, {profileData.UserInformation.Address.State}{" "}
+                    {profileData.UserInformation.Address.ZipCode}
+                  </span>
+                  <span className="block">{profileData.UserInformation.Address.Country}</span>
+                </>
+              ) : (
+                "Not provided"
+              )}
+            </Detail>
+          </dl>
         </CardContent>
       </Card>
     </div>

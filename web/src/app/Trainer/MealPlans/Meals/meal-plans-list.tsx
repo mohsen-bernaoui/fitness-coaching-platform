@@ -4,9 +4,7 @@ import { Link } from "react-router-dom";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,12 +17,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 
-interface MealPlansListProps {
-  limit?: number;
-}
-
-export function MealPlansList({ limit }: MealPlansListProps) {
+export function MealPlansList() {
   const { data: mealPlansResponse, isLoading, error } = useGetMealPlans();
   const [searchQuery, setSearchQuery] = useState("");
   const [openDialogId, setOpenDialogId] = useState<string | null>(null);
@@ -36,9 +31,6 @@ export function MealPlansList({ limit }: MealPlansListProps) {
   const filteredPlans = mealPlans.filter((plan) =>
     plan.Title.toLowerCase().includes(searchQuery.toLowerCase())
   );
-
-  // Limit the number of plans shown if limit is provided
-  const displayedPlans = limit ? filteredPlans.slice(0, limit) : filteredPlans;
 
   if (isLoading) {
     return <div className="text-center py-4">Loading meal plans...</div>;
@@ -55,35 +47,24 @@ export function MealPlansList({ limit }: MealPlansListProps) {
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle>Meal Plans</CardTitle>
-            <CardDescription>
-              {limit ? "Your recent meal plans" : "Manage your meal plans"}
-            </CardDescription>
-          </div>
-          {!limit && (
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search plans..."
-                className="w-full rounded-md border border-input px-3 py-2 text-sm"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-          )}
-        </div>
-      </CardHeader>
+          <Input
+            type="search"
+            aria-label="Search plans"
+            placeholder="Search plans..."
+            className="max-w-xs"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </CardHeader>
       <CardContent>
         <div className="space-y-4">
-          {displayedPlans.length === 0 ? (
+          {filteredPlans.length === 0 ? (
             <div className="text-center py-4 text-muted-foreground">
               No meal plans found
             </div>
           ) : (
             <div className="grid gap-4">
-              {displayedPlans.map((plan) => (
+              {filteredPlans.map((plan) => (
                 <div
                   key={plan._id}
                   className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-lg border p-4"
@@ -142,13 +123,6 @@ export function MealPlansList({ limit }: MealPlansListProps) {
                   </div>
                 </div>
               ))}
-            </div>
-          )}
-          {limit && mealPlans.length > limit && (
-            <div className="pt-2 text-center">
-              <Button variant="outline" asChild>
-                <Link to="/Trainer/Meal-Plans">View All Plans</Link>
-              </Button>
             </div>
           )}
         </div>

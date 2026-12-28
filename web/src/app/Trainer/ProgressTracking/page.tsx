@@ -14,9 +14,13 @@ import {
   useProgressAnalytics,
 } from "@/Hooks/Service/Trainer/Use-ClientProgress";
 import { ClientInfoCard } from "./components/client-info-card";
+import { useClientOptions } from "./components/use-client-options";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 export default function TrainerDashboard() {
   const [selectedClientId, setSelectedClientId] = useState("");
+  const { clients, isLoading: isClientsLoading } = useClientOptions();
 
   const { data: progressData, isLoading: isProgressLoading } =
     useClientProgress(selectedClientId);
@@ -24,12 +28,12 @@ export default function TrainerDashboard() {
   const { data: analyticsData, isLoading: isAnalyticsLoading } =
     useProgressAnalytics(selectedClientId);
 
-  const isLoading = isProgressLoading ?? isAnalyticsLoading;
+  const isLoading = isProgressLoading || isAnalyticsLoading;
   const hasSelectedClient = !!selectedClientId;
 
   return (
-    <div className="container mx-auto px-4 py-6">
-      <h1 className="text-3xl font-bold mb-6">Client Progress Tracking</h1>
+    <div>
+      <h1 className="text-3xl font-bold tracking-tight mb-6">Client Progress Tracking</h1>
 
       <ClientSelector
         onClientSelected={setSelectedClientId}
@@ -37,11 +41,26 @@ export default function TrainerDashboard() {
       />
 
       {!hasSelectedClient && (
-        <div className="flex items-center justify-center h-[60vh]">
-          <p className="text-xl text-muted-foreground">
-            Select a client to view their progress
-          </p>
-        </div>
+        <section className="mt-8">
+          <h2 className="text-lg font-semibold">Whose progress do you want to see?</h2>
+          {isClientsLoading ? (
+            <p className="mt-2 text-muted-foreground">Loading clients...</p>
+          ) : clients.length === 0 ? (
+            <p className="mt-2 text-muted-foreground">
+              You have no clients yet. <Link to="/Trainer/Clients" className="text-primary underline">Add one on the Clients page.</Link>
+            </p>
+          ) : (
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {clients.map((client) => (
+                <li key={client._id}>
+                  <Button variant="outline" className="h-auto w-full justify-start py-3" onClick={() => setSelectedClientId(client._id)}>
+                    {client.name}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       )}
 
       {hasSelectedClient && isLoading && (
@@ -50,6 +69,12 @@ export default function TrainerDashboard() {
             Loading client data...
           </p>
         </div>
+      )}
+
+      {hasSelectedClient && !isLoading && (!analyticsData || !progressData?.ClientUserInfo) && (
+        <p role="alert" className="mt-6 text-destructive">
+          Could not load this client's progress. Reload the page to try again.
+        </p>
       )}
 
       {hasSelectedClient &&
@@ -96,7 +121,7 @@ export default function TrainerDashboard() {
                 <ProgressPhotos photos={progressData?.ProgressTracking} />
               </TabsContent>
               <TabsContent value="notes">
-                <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
+                <div className="rounded-lg border bg-card p-4">
                   {progressData?.ProgressTracking.map((entry, index) => (
                     <div
                       key={index}
