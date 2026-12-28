@@ -77,7 +77,7 @@ export default function ClientProfilePage() {
       <h1 className="sr-only">Your profile</h1>
       {/* Profile Header Card */}
       <Card className="border-0 shadow-md overflow-hidden">
-        <div className="h-32 bg-gradient-to-r from-blue-500 to-primary relative">
+        <div className="h-32 bg-sidebar relative">
         </div>
         <CardContent className="pt-0 relative">
           <div className="flex flex-col md:flex-row items-start md:items-center gap-4 -mt-12">

@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 
 
 import { useState } from "react";
@@ -10,7 +11,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -45,60 +45,66 @@ export default function WorkoutPlansSection() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold mb-4">Your Workout Plans</h1>
+      <h1 className="mb-5 text-2xl font-bold tracking-tight">Your Workout Plans</h1>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {[1, 2, 3].map((i) => (
-            <Card key={i} className="overflow-hidden">
-              <CardHeader className="pb-2">
-                <Skeleton className="h-5 w-1/2 mb-2" />
-                <Skeleton className="h-4 w-3/4" />
-              </CardHeader>
-              <CardContent>
-                <Skeleton className="h-4 w-full mb-2" />
-                <Skeleton className="h-4 w-2/3" />
-              </CardContent>
-              <CardFooter>
-                <Skeleton className="h-9 w-full" />
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+        <Skeleton className="h-64 w-full rounded-xl" />
       ) : workoutPlans?.WorkoutPlans?.length ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="flex flex-col gap-6">
           {workoutPlans.WorkoutPlans.map((plan) => (
             <Card key={plan._id} className="overflow-hidden">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg">{plan.Title}</CardTitle>
-                <CardDescription>
-                  {plan.Difficulty} • {plan.DurationWeeks} weeks
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground line-clamp-2">
-                  {plan.Description || "No description provided"}
-                </p>
-                <div className="mt-2 flex items-center text-xs text-muted-foreground">
-                  <Dumbbell className="mr-1 h-3 w-3" />
-                  <span>{plan.Exercises?.length || 0} exercises</span>
+              <CardHeader className="flex flex-col gap-3 space-y-0 border-b bg-secondary/50 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex flex-col gap-1.5">
+                  <CardTitle className="text-xl">{plan.Title}</CardTitle>
+                  <CardDescription className="max-w-prose">
+                    {plan.Description || "No description provided"}
+                  </CardDescription>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <Badge variant="outline" className="bg-card capitalize">{plan.Difficulty}</Badge>
+                    <Badge variant="outline" className="bg-card">{plan.DurationWeeks} weeks</Badge>
+                    <Badge variant="outline" className="bg-card">{plan.Exercises?.length || 0} exercises</Badge>
+                  </div>
                 </div>
-              </CardContent>
-              <CardFooter>
-                <Button
-                  className="w-full"
-                  onClick={() => setSelectedPlanId(plan._id)}
-                >
+                <Button variant="outline" className="bg-card" onClick={() => setSelectedPlanId(plan._id)}>
                   View Details
                 </Button>
-              </CardFooter>
+              </CardHeader>
+              <CardContent className="p-0">
+                <ol className="divide-y">
+                  {plan.Exercises?.map((exercise, index) => (
+                    <li key={index} className="flex items-center gap-4 px-6 py-4">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold">{exercise.Name}</span>
+                        <span className="block text-sm text-muted-foreground">
+                          {exercise.MuscleGroups?.join(", ") || exercise.Description}
+                        </span>
+                      </span>
+                      <span className="text-right tabular-nums">
+                        <span className="block text-lg font-bold leading-tight">
+                          {exercise.Sets ? `${exercise.Sets} × ${exercise.Reps}` : `${exercise.Duration ?? 0} min`}
+                        </span>
+                        {exercise.RestPeriod ? (
+                          <span className="block text-xs text-muted-foreground">{exercise.RestPeriod} s rest</span>
+                        ) : null}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </CardContent>
             </Card>
           ))}
         </div>
       ) : (
-        <div className="text-center py-8">
-          <p className="text-muted-foreground">No workout plans assigned yet</p>
-        </div>
+        <Card>
+          <CardContent className="flex flex-col items-center gap-2 py-12 text-center">
+            <Dumbbell className="size-8 text-muted-foreground" aria-hidden="true" />
+            <p className="font-medium">No workout plan yet</p>
+            <p className="text-sm text-muted-foreground">Your coach's plan appears here as soon as it is assigned.</p>
+          </CardContent>
+        </Card>
       )}
     </div>
   );

@@ -21,12 +21,29 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <main className="flex flex-1 items-center justify-center py-12 md:py-24 lg:py-32">
+    <div className="grid min-h-[calc(100vh-4rem)] lg:grid-cols-[1.1fr_1fr]">
+      <section aria-label="About FitConnect" className="hidden flex-col justify-center gap-8 bg-sidebar p-12 text-sidebar-foreground lg:flex xl:p-20">
+        <p className="max-w-md text-4xl font-bold leading-tight tracking-tight text-sidebar-accent-foreground">
+          The plan, the log and the coach's answer in one place.
+        </p>
+        <ul className="flex flex-col gap-4 text-base">
+          {[
+            "Coaches build workout and meal plans and assign them to clients.",
+            "Clients log weight, sessions and food, and check in once a week.",
+            "Every check-in gets a written answer from the coach.",
+          ].map((line) => (
+            <li key={line} className="flex gap-3">
+              <span className="mt-2 size-2 shrink-0 rounded-full bg-sidebar-primary" aria-hidden="true" />
+              {line}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <main className="flex items-center justify-center py-12">
         <div className="mx-auto w-full max-w-md space-y-6 px-4 md:px-6">
           <div className="space-y-2 text-center">
-            <h1 className="text-3xl font-bold">
-              Welcome Back to FitConnect
+            <h1 className="text-3xl font-bold tracking-tight">
+              Sign in to FitConnect
             </h1>
             <p className="text-muted-foreground">
               Enter your credentials to access your account

@@ -70,7 +70,7 @@ export const ProgressTrackingMeasurementsTab: React.FC<
                       { name: "Thighs", value: bodyMeasurements.Thighs ?? 0 },
                     ]}
                   >
-                    <CartesianGrid strokeDasharray="3 3" />
+                    <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                     <XAxis dataKey="name" />
                     <YAxis
                       label={{
@@ -80,7 +80,7 @@ export const ProgressTrackingMeasurementsTab: React.FC<
                       }}
                     />
                     <Tooltip />
-                    <Bar dataKey="value" fill="#8884d8" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="value" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

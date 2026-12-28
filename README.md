@@ -6,6 +6,8 @@ A coaching app for gyms and personal trainers. A trainer writes workout and meal
 
 ![Client progress](docs/screenshots/client-progress.png)
 
+![A client's workout plan](docs/screenshots/client-workouts.png)
+
 | Trainer's clients | Workout plans |
 | --- | --- |
 | ![Clients](docs/screenshots/trainer-clients.png) | ![Workout plans](docs/screenshots/trainer-workouts.png) |

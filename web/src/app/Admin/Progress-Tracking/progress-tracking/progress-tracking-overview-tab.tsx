@@ -243,7 +243,7 @@ export const ProgressTrackingOverviewTab: React.FC<
                             },
                           ]}
                         >
-                          <CartesianGrid strokeDasharray="3 3" />
+                          <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                           <XAxis dataKey="name" />
                           <YAxis
                             label={{

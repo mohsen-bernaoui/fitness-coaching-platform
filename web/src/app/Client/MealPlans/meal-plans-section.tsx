@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 
 
 import { useState } from "react";
@@ -10,11 +11,10 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ArrowLeft, Utensils } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import MealPlanDetails from "./meal-plan-details";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -45,60 +45,62 @@ export default function MealPlansSection() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold mb-4">Your Meal Plans</h1>
+      <h1 className="mb-5 text-2xl font-bold tracking-tight">Your Meal Plans</h1>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {[1, 2, 3].map((i) => (
-            <Card key={i} className="overflow-hidden">
-              <CardHeader className="pb-2">
-                <Skeleton className="h-5 w-1/2 mb-2" />
-                <Skeleton className="h-4 w-3/4" />
-              </CardHeader>
-              <CardContent>
-                <Skeleton className="h-4 w-full mb-2" />
-                <Skeleton className="h-4 w-2/3" />
-              </CardContent>
-              <CardFooter>
-                <Skeleton className="h-9 w-full" />
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+        <Skeleton className="h-64 w-full rounded-xl" />
       ) : mealPlans?.MealPlans?.length ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="flex flex-col gap-6">
           {mealPlans.MealPlans.map((plan) => (
             <Card key={plan._id} className="overflow-hidden">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg">{plan.Title}</CardTitle>
-                <CardDescription>
-                  {plan.DurationDays} days • {plan.TotalCalories} calories
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground line-clamp-2">
-                  {plan.Description ?? "No description provided"}
-                </p>
-                <div className="mt-2 flex items-center text-xs text-muted-foreground">
-                  <Utensils className="mr-1 h-3 w-3" />
-                  <span>{plan.Meals?.length ?? 0} meals</span>
+              <CardHeader className="flex flex-col gap-3 space-y-0 border-b bg-secondary/50 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex flex-col gap-1.5">
+                  <CardTitle className="text-xl">{plan.Title}</CardTitle>
+                  <CardDescription className="max-w-prose">
+                    {plan.Description ?? "No description provided"}
+                  </CardDescription>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <Badge variant="outline" className="bg-card">{plan.TotalCalories} kcal a day</Badge>
+                    <Badge variant="outline" className="bg-card">{plan.DurationDays} days</Badge>
+                    <Badge variant="outline" className="bg-card">{plan.Meals?.length ?? 0} meals</Badge>
+                  </div>
                 </div>
-              </CardContent>
-              <CardFooter>
-                <Button
-                  className="w-full"
-                  onClick={() => setSelectedPlanId(plan._id)}
-                >
+                <Button variant="outline" className="bg-card" onClick={() => setSelectedPlanId(plan._id)}>
                   View Details
                 </Button>
-              </CardFooter>
+              </CardHeader>
+              <CardContent className="p-0">
+                <ul className="divide-y">
+                  {plan.Meals?.map((meal, index) => (
+                    <li key={index} className="flex items-center gap-4 px-6 py-4">
+                      <span className="w-20 shrink-0 text-sm font-semibold capitalize text-primary">{meal.MealType}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold">{meal.Name}</span>
+                        <span className="block text-sm text-muted-foreground tabular-nums">
+                          {([["Protein", meal.Protein], ["Carbs", meal.Carbs], ["Fats", meal.Fats]] as const)
+                            .filter(([, grams]) => grams != null)
+                            .map(([name, grams]) => `${name} ${grams} g`)
+                            .join(" · ")}
+                        </span>
+                      </span>
+                      <span className="text-right text-lg font-bold tabular-nums">
+                        {meal.Calories ?? 0}
+                        <span className="block text-xs font-normal text-muted-foreground">kcal</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
             </Card>
           ))}
         </div>
       ) : (
-        <div className="text-center py-8">
-          <p className="text-muted-foreground">No meal plans assigned yet</p>
-        </div>
+        <Card>
+          <CardContent className="flex flex-col items-center gap-2 py-12 text-center">
+            <p className="font-medium">No meal plan yet</p>
+            <p className="text-sm text-muted-foreground">Your coach's meal plan appears here as soon as it is assigned.</p>
+          </CardContent>
+        </Card>
       )}
     </div>
   );

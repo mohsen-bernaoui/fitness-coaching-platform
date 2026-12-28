@@ -33,14 +33,14 @@ export function WeightChart({ data }: WeightChartProps) {
                   bottom: 5,
                 }}
               >
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                 <XAxis dataKey="date" />
                 <YAxis />
                 <Tooltip />
                 <Line
                   type="monotone"
                   dataKey="weight"
-                  stroke="#8884d8"
+                  stroke="hsl(var(--chart-1))"
                   strokeWidth={2}
                   dot={{ r: 4 }}
                   activeDot={{ r: 8 }}

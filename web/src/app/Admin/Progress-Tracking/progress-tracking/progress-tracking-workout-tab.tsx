@@ -149,12 +149,12 @@ export const ProgressTrackingWorkoutTab: React.FC<
                     bottom: 5,
                   }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" />
+                  <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                   <XAxis dataKey="name" />
                   <YAxis
                     yAxisId="left"
                     orientation="left"
-                    stroke="#8884d8"
+                    stroke="hsl(var(--chart-1))" strokeWidth={2.5}
                     label={{
                       value: "Weight (kg)",
                       angle: -90,
@@ -164,7 +164,7 @@ export const ProgressTrackingWorkoutTab: React.FC<
                   <YAxis
                     yAxisId="right"
                     orientation="right"
-                    stroke="#82ca9d"
+                    stroke="hsl(var(--chart-2))" strokeWidth={2.5}
                     label={{
                       value: "Reps",
                       angle: 90,
@@ -177,14 +177,14 @@ export const ProgressTrackingWorkoutTab: React.FC<
                     yAxisId="left"
                     dataKey="weight"
                     name="Weight (kg)"
-                    fill="#8884d8"
+                    fill="hsl(var(--chart-1))"
                     radius={[4, 4, 0, 0]}
                   />
                   <Bar
                     yAxisId="right"
                     dataKey="reps"
                     name="Reps"
-                    fill="#82ca9d"
+                    fill="hsl(var(--chart-2))"
                     radius={[4, 4, 0, 0]}
                   />
                 </BarChart>

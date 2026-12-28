@@ -31,15 +31,17 @@ export default function ClientLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-muted/40">
-      <header className="sticky top-0 z-10 border-b bg-background">
+      <header className="sticky top-0 z-10 bg-sidebar text-sidebar-foreground">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
-          <Link to="/Client/Workout-Plans" className="flex items-center gap-2 font-bold">
-            <Dumbbell className="h-5 w-5" aria-hidden="true" />
+          <Link to="/Client/Workout-Plans" className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-sidebar-accent-foreground">
+            <span className="grid size-8 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+              <Dumbbell className="size-4" aria-hidden="true" />
+            </span>
             FitConnect
           </Link>
           <div className="flex items-center gap-2">
-            {firstName && <span className="text-sm text-muted-foreground">{firstName}</span>}
-            <Button variant="ghost" size="sm" onClick={handleLogout} className="gap-2">
+            {firstName && <span className="text-sm">{firstName}</span>}
+            <Button variant="ghost" size="sm" onClick={handleLogout} className="gap-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
               <LogOut className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only sm:not-sr-only">Sign out</span>
             </Button>
@@ -52,7 +54,9 @@ export default function ClientLayout() {
               to={to}
               className={({ isActive }) =>
                 `flex flex-1 flex-col items-center justify-center gap-1 border-b-2 px-1 py-2 text-xs font-medium sm:flex-none sm:flex-row sm:gap-2 sm:px-3 sm:py-3 sm:text-sm ${
-                  isActive ? "border-primary" : "border-transparent text-muted-foreground hover:text-foreground"
+                  isActive
+                    ? "border-sidebar-primary text-sidebar-accent-foreground"
+                    : "border-transparent hover:text-sidebar-accent-foreground"
                 }`
               }
             >

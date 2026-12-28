@@ -25,8 +25,10 @@ export default function AppShell({ items, role }: { items: NavItem[]; role: stri
   };
 
   const brand = (
-    <Link to={items[0].to} className="flex items-center gap-2 px-3 font-bold">
-      <Dumbbell className="h-5 w-5" aria-hidden="true" />
+    <Link to={items[0].to} className="flex items-center gap-2.5 px-2 text-lg font-bold tracking-tight">
+      <span className="grid size-8 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+        <Dumbbell className="size-4" aria-hidden="true" />
+      </span>
       FitConnect
     </Link>
   );
@@ -39,8 +41,10 @@ export default function AppShell({ items, role }: { items: NavItem[]; role: stri
           to={to}
           onClick={() => setOpen(false)}
           className={({ isActive }) =>
-            `flex items-center gap-3 rounded-md px-3 py-2 text-sm ${
-              isActive ? "bg-secondary font-medium" : "text-muted-foreground hover:bg-secondary/60"
+            `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors [&>svg]:size-4 ${
+              isActive
+                ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground [&>svg]:text-sidebar-primary"
+                : "text-sidebar-foreground hover:bg-sidebar-accent/60"
             }`
           }
         >
@@ -53,7 +57,7 @@ export default function AppShell({ items, role }: { items: NavItem[]; role: stri
 
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 space-y-6 border-r p-3 pt-5 md:block">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 space-y-7 bg-sidebar p-3 pt-5 text-sidebar-foreground md:block">
         {brand}
         {nav}
       </aside>
@@ -66,7 +70,7 @@ export default function AppShell({ items, role }: { items: NavItem[]; role: stri
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-64 space-y-6 p-3 pt-5" aria-describedby={undefined}>
+            <SheetContent side="left" className="w-64 space-y-7 border-sidebar-border bg-sidebar p-3 pt-5 text-sidebar-foreground" aria-describedby={undefined}>
               <SheetTitle className="sr-only">Menu</SheetTitle>
               {brand}
               {nav}

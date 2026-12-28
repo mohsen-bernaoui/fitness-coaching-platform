@@ -111,11 +111,11 @@ export default function ProgressData({
                 {weightData.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={weightData}>
-                      <CartesianGrid strokeDasharray="3 3" />
+                      <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                       <XAxis dataKey="date" />
                       <YAxis domain={["dataMin - 2", "dataMax + 2"]} />
                       <Tooltip />
-                      <Line type="monotone" dataKey="weight" stroke="#8884d8" />
+                      <Line type="monotone" dataKey="weight" stroke="hsl(var(--chart-1))" strokeWidth={2.5} />
                     </LineChart>
                   </ResponsiveContainer>
                 ) : (
@@ -143,14 +143,14 @@ export default function ProgressData({
                 {bodyFatData.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={bodyFatData}>
-                      <CartesianGrid strokeDasharray="3 3" />
+                      <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                       <XAxis dataKey="date" />
                       <YAxis />
                       <Tooltip />
                       <Line
                         type="monotone"
                         dataKey="bodyFat"
-                        stroke="#82ca9d"
+                        stroke="hsl(var(--chart-2))" strokeWidth={2.5}
                       />
                     </LineChart>
                   </ResponsiveContainer>
@@ -177,14 +177,14 @@ export default function ProgressData({
                 {workoutData.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={workoutData}>
-                      <CartesianGrid strokeDasharray="3 3" />
+                      <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                       <XAxis dataKey="date" />
                       <YAxis />
                       <Tooltip />
                       <Line
                         type="monotone"
                         dataKey="workout"
-                        stroke="#ffc658"
+                        stroke="hsl(var(--chart-3))" strokeWidth={2.5}
                       />
                     </LineChart>
                   </ResponsiveContainer>
@@ -213,7 +213,7 @@ export default function ProgressData({
                 {nutritionData.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={nutritionData}>
-                      <CartesianGrid strokeDasharray="3 3" />
+                      <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                       <XAxis dataKey="date" />
                       <YAxis yAxisId="left" />
                       <YAxis yAxisId="right" orientation="right" />
